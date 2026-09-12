@@ -10,12 +10,26 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@react-three/fiber": "^9.8.2",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "geist": "^1.10.0",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.91.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "shiki": "^4.6.1",
+    "three": "^0.187.0",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/three": "^0.187.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.2"
   }
 }
