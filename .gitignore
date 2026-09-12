@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+.env*
+*.log
+*.tsbuildinfo
+.DS_Store
+next-env.d.ts
+.agents/
+skills-lock.json
+/test-results/
+/playwright-report/
+/public/source/
