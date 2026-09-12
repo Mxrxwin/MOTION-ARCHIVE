@@ -1,0 +1,175 @@
+:root {
+  color-scheme: dark;
+  --bg: #08090a;
+  --panel: #101113;
+  --raised: #151619;
+  --ink: #f2f2f0;
+  --dim: #a0a1a5;
+  --muted: #909398;
+  --edge: #282a2e;
+  --active: #55585f;
+  --signal: #c7ff43;
+  --mono: var(--font-geist-mono), monospace;
+  --gutter: clamp(24px, 4.65vw, 100px);
+  --bar: 76px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: var(--bar);
+  scrollbar-color: var(--active) var(--bg);
+  scrollbar-width: thin;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 var(--font-geist-sans),
+    sans-serif;
+  margin: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+h1 {
+  font-size: clamp(48px, 7vw, 160px);
+}
+h2 {
+  font-size: clamp(36px, 5vw, 112px);
+}
+p {
+  color: var(--dim);
+}
+a,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+a,
+button,
+select,
+input[type='range'],
+input[type='color'] {
+  cursor: pointer;
+}
+button,
+a {
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+svg {
+  display: block;
+  flex: none;
+  stroke-width: 1.65;
+}
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--signal);
+  color: var(--bg);
+}
+.mono {
+  font: 500 12px/1.45 var(--mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.frame {
+  padding-inline: var(--gutter);
+}
+.row,
+.action,
+.icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.action,
+.icon {
+  justify-content: center;
+  flex: none;
+  border-radius: 3px;
+  border: 1px solid var(--edge);
+  font-weight: 500;
+  font-size: 14px;
+}
+.action {
+  padding: 0 16px;
+  height: 40px;
+  letter-spacing: -0.02em;
+}
+.icon {
+  width: 36px;
+  height: 36px;
+}
+:is(.icon, .action):hover {
+  background: var(--raised);
+  border-color: var(--active);
+}
+.primary {
+  color: var(--bg);
+  background: var(--ink);
+  border: none;
+  height: 54px;
+  padding: 0 22px;
+  gap: 26px;
+  font-size: 16px;
+}
+.action.primary:hover {
+  background: var(--signal);
+}
+.primary svg {
+  transition: transform 0.2s;
+}
+.primary:hover svg {
+  transform: translate(2px, -2px);
+}
+@media (max-width: 720px) {
+  :root {
+    --gutter: 20px;
+    --bar: 62px;
+  }
+  .mono {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
