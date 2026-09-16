@@ -1,0 +1,88 @@
+.header,
+.nav,
+.brand,
+.nav a {
+  display: flex;
+  align-items: center;
+}
+.header {
+  height: var(--bar);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.brand {
+  gap: 12px;
+  font-size: 19px;
+  letter-spacing: -0.055em;
+  font-weight: 660;
+}
+.brand svg {
+  transition: transform 0.2s;
+}
+.brand:hover svg {
+  transform: skewX(-10deg);
+}
+.nav {
+  margin-left: auto;
+  gap: clamp(24px, 3vw, 60px);
+  font-weight: 450;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--dim);
+}
+.nav a {
+  gap: 7px;
+  min-height: 44px;
+  position: relative;
+}
+.nav a[aria-current],
+.nav a:hover {
+  color: var(--ink);
+}
+.nav a[aria-current]::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--signal);
+  position: absolute;
+  left: -14px;
+}
+.git {
+  border-left: 1px solid var(--edge);
+  margin-left: 32px;
+  padding-left: 32px;
+}
+.git:hover {
+  color: var(--signal);
+}
+@media (max-width: 720px) {
+  .brand span,
+  .git {
+    display: none;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .nav {
+    font-size: 14px;
+    gap: 22px;
+  }
+  .nav a[aria-current]::before {
+    left: -10px;
+    width: 4px;
+    height: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .nav {
+    gap: 16px;
+    font-size: 13px;
+  }
+  .nav svg {
+    display: none;
+  }
+}

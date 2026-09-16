@@ -1,3 +1,4 @@
+import Header from '@/components/Header'
 import './globals.css'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
@@ -10,7 +11,9 @@ export const metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={GeistSans.variable + ' ' + GeistMono.variable}>
-      <body>{children}</body>
+      <body>
+        <Header /> {children}
+      </body>
     </html>
   )
 }
