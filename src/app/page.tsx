@@ -1,8 +1,11 @@
+import Hero from '@/components/Hero'
 export default function Index() {
   return (
-    <main className="frame">
-      <h1>Motion Archive</h1>
-      <p>A living archive of interactive graphics, web animation and creative frontend techniques.</p>
+    <main>
+      <Hero />
+      <section className="frame" id="manifesto">
+        <h2>Interaction is a material.</h2>
+      </section>
     </main>
   )
 }
