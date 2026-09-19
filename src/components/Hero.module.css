@@ -38,9 +38,9 @@
 }
 .copy h1 {
   font-size: clamp(56px, 8.35vw, 210px);
-  letter-spacing: -0.078em;
+  letter-spacing: -0.061em; word-spacing:.04em;
   font-weight: 535;
-  line-height: 0.9;
+  line-height: 0.94;
   margin: clamp(26px, 4vh, 60px) 0 0.29em -0.047em;
   white-space: nowrap;
 }
@@ -140,4 +140,9 @@
     width: min(99vw, 56svh);
     min-width: 76vw;
   }
+}
+.tools {
+  position: absolute;
+  bottom: 24px;
+  right: var(--gutter);
 }
