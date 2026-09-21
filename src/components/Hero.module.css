@@ -38,7 +38,8 @@
 }
 .copy h1 {
   font-size: clamp(56px, 8.35vw, 210px);
-  letter-spacing: -0.061em; word-spacing:.04em;
+  letter-spacing: -0.061em;
+  word-spacing: 0.04em;
   font-weight: 535;
   line-height: 0.94;
   margin: clamp(26px, 4vh, 60px) 0 0.29em -0.047em;
@@ -145,4 +146,71 @@
   position: absolute;
   bottom: 24px;
   right: var(--gutter);
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  filter: brightness(4);
+  pointer-events: none;
+  mask-image: radial-gradient(circle 240px at var(--x, -300px) var(--y, -300px), #000, transparent);
+}
+.coords {
+  height: 36px;
+  position: absolute;
+  bottom: 24px;
+  left: var(--gutter);
+  white-space: pre;
+  font-weight: 400;
+}
+.tools a {
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+.tools a:hover {
+  color: var(--signal);
+}
+.tools a span {
+  color: var(--ink);
+  border-right: 1px solid var(--active);
+  padding-right: 10px;
+}
+.tools {
+  gap: 20px;
+}
+.marks {
+  position: absolute;
+  pointer-events: none;
+  inset: 9% var(--gutter) 13% 50%;
+  color: #777a80;
+}
+.marks svg {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.marks svg:nth-child(even) {
+  left: 100%;
+}
+.marks svg:nth-child(n + 3) {
+  top: 100%;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-bottom: 64px;
+  }
+  .coords {
+    display: none;
+  }
+  .tools {
+    left: var(--gutter);
+    justify-content: space-between;
+    bottom: 16px;
+  }
+  .art {
+    width: min(94vw, 44svh);
+  }
+  .marks {
+    display: none;
+  }
 }

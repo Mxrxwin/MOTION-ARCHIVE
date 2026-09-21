@@ -6,7 +6,7 @@ import s from './Hero.module.css'
 import { useRef, useState } from 'react'
 import { useMotion } from './useMotion'
 import dynamic from 'next/dynamic'
-import { Pause, Play } from 'lucide-react'
+import { Pause, Play, Scan, Plus } from 'lucide-react'
 const Morph = dynamic(() => import('@/effects/modules/wireframe-morph'), {
   ssr: false,
   loading: () => <KnotPoster />,
@@ -14,9 +14,25 @@ const Morph = dynamic(() => import('@/effects/modules/wireframe-morph'), {
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
   const { visible, reduced } = useMotion(ref)
+  const coords = useRef<HTMLSpanElement>(null)
   const [paused, setPaused] = useState(false)
   return (
-    <section ref={ref} className={s.hero + ' frame'}>
+    <section
+      ref={ref}
+      onPointerMove={(event) => {
+        const el = event.currentTarget,
+          bounds = el.getBoundingClientRect()
+        const x = event.clientX - bounds.left,
+          y = event.clientY - bounds.top
+        if (!reduced && !paused) {
+          el.style.setProperty('--x', x + 'px')
+          el.style.setProperty('--y', y + 'px')
+        }
+        const fmt = (v: number) => Math.round(v).toString().padStart(4, '0')
+        coords.current!.textContent = 'X ' + fmt(x) + '   Y ' + fmt(y)
+      }}
+      className={s.hero + ' frame'}
+    >
       <div className={s.copy}>
         <div className={'mono row ' + s.tag}>
           <b />
@@ -43,7 +59,19 @@ export default function Hero() {
       <div className={s.art}>
         <Morph paused={paused || reduced || !visible} />
       </div>
+      <div className={s.marks} aria-hidden>
+        {[0, 1, 2, 3].map((i) => (
+          <Plus key={i} size={16} />
+        ))}
+      </div>
+      <div className={s.coords + ' mono row'}>
+        <Scan size={17} />
+        <span ref={coords}>X 0000{'   '}Y 0000</span>
+      </div>
       <div className={s.tools + ' row'}>
+        <Link href="/components?effect=wireframe-morph" className="mono row">
+          <span>E13</span> Wireframe morph <ArrowUpRight size={15} />
+        </Link>
         {!reduced && (
           <button
             className="icon"
