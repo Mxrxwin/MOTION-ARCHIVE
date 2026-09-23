@@ -1,11 +1,10 @@
 import Hero from '@/components/Hero'
+import Story from '@/components/Story'
 export default function Index() {
   return (
     <main>
       <Hero />
-      <section className="frame" id="manifesto">
-        <h2>Interaction is a material.</h2>
-      </section>
+      <Story />
     </main>
   )
 }

@@ -1,4 +1,5 @@
 'use client'
+import { gsap, useGSAP } from './scroll'
 import Link from 'next/link'
 import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import KnotPoster from '@/effects/modules/KnotPoster'
@@ -14,8 +15,35 @@ const Morph = dynamic(() => import('@/effects/modules/wireframe-morph'), {
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
   const { visible, reduced } = useMotion(ref)
-  const coords = useRef<HTMLSpanElement>(null)
   const [paused, setPaused] = useState(false)
+  const scroll = useRef(0)
+  const tag = useRef<HTMLSpanElement>(null)
+  useGSAP(
+    () => {
+      if (reduced || paused) return
+      gsap
+        .timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: ref.current, start: 'top top', end: '65% top', scrub: 0.18 },
+        })
+        .to(
+          scroll,
+          {
+            current: 1,
+            onUpdate: () => {
+              tag.current!.textContent = scroll.current > 0.5 ? 'Diagram' : 'Live system'
+            },
+          },
+          0,
+        )
+        .to('h1', { scale: 0.89, transformOrigin: 'left center', opacity: 0.45 }, 0)
+      return () => {
+        if (tag.current) tag.current.textContent = 'Live system'
+      }
+    },
+    { scope: ref, dependencies: [reduced, paused], revertOnUpdate: true },
+  )
+  const coords = useRef<HTMLSpanElement>(null)
   return (
     <section
       ref={ref}
@@ -36,7 +64,10 @@ export default function Hero() {
       <div className={s.copy}>
         <div className={'mono row ' + s.tag}>
           <b />
-          Live system <span>/</span> 001
+          <em style={{ fontStyle: 'normal' }} ref={tag}>
+            Live system
+          </em>{' '}
+          <span>/</span> 001
         </div>
         <h1>
           THE WEB,
@@ -57,7 +88,7 @@ export default function Hero() {
         </div>
       </div>
       <div className={s.art}>
-        <Morph paused={paused || reduced || !visible} />
+        <Morph scroll={scroll} paused={paused || reduced || !visible} />
       </div>
       <div className={s.marks} aria-hidden>
         {[0, 1, 2, 3].map((i) => (
