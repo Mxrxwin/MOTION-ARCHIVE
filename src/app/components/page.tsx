@@ -1,8 +1,10 @@
+import { Suspense } from 'react'
+import Archive from '@/components/Archive'
 export const metadata = { title: 'Components — Motion Archive' }
 export default function Components() {
   return (
-    <main className="frame">
-      <h1>Components</h1>
-    </main>
+    <Suspense fallback={<h1 className="frame">Components</h1>}>
+      <Archive />
+    </Suspense>
   )
 }
