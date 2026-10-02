@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useSyncExternalStore, type ReactNode } fro
 import { LayoutGrid, List, Search, X, SlidersHorizontal, ArrowUpRight } from 'lucide-react'
 import { registry } from '@/effects/registry'
 import type { Effect } from '@/effects/types'
+import Demo from './Demo'
 import Inspector from './Inspector'
 import s from './Archive.module.css'
 const categories = ['All effects', ...new Set(registry.flatMap((e) => e.categories))]
@@ -45,26 +46,54 @@ function Card({
   effect,
   selected,
   onSelect,
+  active,
+  activate,
+  list,
 }: {
   effect: Effect
   selected: boolean
   onSelect: () => void
+  active: boolean
+  activate: (id: string) => void
+  list: boolean
 }) {
   return (
-    <article className={s.card} data-selected={selected}>
-      <button className={s.select} aria-pressed={selected} onClick={onSelect}>
-        <div className={s.info}>
-          <span className="mono">
-            {effect.id} / {effect.categories[0]}
-          </span>
-          <strong>{effect.title}</strong>
-          <small>
-            <span>{effect.engine}</span>
-            {effect.difficulty}
-          </small>
-        </div>
-        <ArrowUpRight size={17} />
-      </button>
+    <article
+      onPointerEnter={() => activate(effect.id)}
+      onFocus={() => activate(effect.id)}
+      onBlur={() => activate('')}
+      onPointerLeave={() => activate('')}
+      className={s.card}
+      data-selected={selected}
+    >
+      <div className={s.choose} onClick={onSelect}>
+        {!list && (
+          <div
+            className={s.thumbnail}
+            aria-hidden
+            style={
+              effect.engine === 'WebGL'
+                ? { backgroundImage: 'url(/posters/' + effect.slug + '.jpg)' }
+                : undefined
+            }
+          >
+            {(active || effect.engine !== 'WebGL') && <Demo effect={effect} active={active} />}
+          </div>
+        )}
+        <button className={s.select} aria-pressed={selected}>
+          <div className={s.info}>
+            <span className="mono">
+              {effect.id} / {effect.categories[0]}
+            </span>
+            <strong>{effect.title}</strong>
+            <small>
+              <span>{effect.engine}</span>
+              {effect.difficulty}
+            </small>
+          </div>
+          <ArrowUpRight size={17} />
+        </button>
+      </div>
     </article>
   )
 }
@@ -81,6 +110,7 @@ export default function Archive() {
     [difficulty, level] = useState('')
   const [list, layout] = useState(false),
     [open, toggle] = useState(false)
+  const [active, activate] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const selected = registry.find((e) => e.slug === params.get('effect'))
   useEffect(() => {
@@ -209,6 +239,9 @@ export default function Archive() {
         <div className={s.results} data-list={list}>
           {results.map((e) => (
             <Card
+              list={list}
+              active={active === e.id}
+              activate={activate}
               key={e.id}
               effect={e}
               selected={current === e && (desktop || !!selected)}
