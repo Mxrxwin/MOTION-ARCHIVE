@@ -1,0 +1,95 @@
+.window {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+  font: 12px var(--mono);
+}
+.head,
+.bottom {
+  padding: 12px 14px;
+  background: #171a20;
+  gap: 16px;
+}
+.head i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff6059;
+  box-shadow:
+    15px 0 #ffbd44,
+    30px 0 #00ca4e;
+  flex: none;
+  margin-right: 34px;
+}
+.files {
+  display: flex;
+  flex: 1;
+  overflow: auto;
+  gap: 14px;
+  scrollbar-width: thin;
+}
+.files button {
+  font: 12px var(--mono);
+  color: var(--dim);
+  white-space: nowrap;
+  padding: 4px 0;
+}
+.files button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.copy {
+  margin-left: auto;
+  font: 12px var(--font-geist-sans);
+  gap: 6px;
+  flex: none;
+  min-height: 24px;
+}
+.copy:hover {
+  color: var(--signal);
+}
+.body {
+  max-height: 62vh;
+  overflow: auto;
+  counter-reset: line;
+}
+.body[data-short='true'] {
+  height: 370px;
+}
+.body pre,
+.implementation > pre {
+  font: 12px/1.8 var(--mono);
+  margin: 0;
+  padding: 16px;
+  width: max-content;
+  min-width: 100%;
+}
+.body :global(.line):before {
+  counter-increment: line;
+  content: counter(line, decimal-leading-zero);
+  display: inline-block;
+  color: #848d97;
+  width: 36px;
+  user-select: none;
+}
+.implementation {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.implementation > pre {
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  width: 100%;
+  overflow: auto;
+}
+@media (max-width: 400px) {
+  .head {
+    gap: 8px;
+    padding: 10px;
+  }
+  .copy {
+    font-size: 11px;
+  }
+}

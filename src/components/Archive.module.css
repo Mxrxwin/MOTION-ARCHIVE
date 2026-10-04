@@ -304,3 +304,42 @@
   height: calc(100dvh - 104px);
   margin: 0;
 }
+.tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 24px;
+}
+.tabs button {
+  color: var(--dim);
+  padding: 10px 0;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+.tabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-color: var(--signal);
+}
+.tabs button:hover {
+  color: var(--signal);
+}
+.guide h3 {
+  margin: 28px 0 12px;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.guide p {
+  margin-bottom: 10px;
+}
+.guide b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.guide ol {
+  padding-left: 20px;
+}
+.guide a {
+  display: block;
+  color: var(--signal);
+  margin: 8px 0;
+}

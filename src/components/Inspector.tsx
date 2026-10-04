@@ -1,12 +1,18 @@
 import { useRef, useState } from 'react'
 import { Pause, Play, RotateCcw, Maximize, Minimize } from 'lucide-react'
 import type { Effect } from '@/effects/types'
+import { Guide } from './Guide'
+import { Implementation } from './CodeWindow'
+import { defaults } from '@/effects/types'
 import Demo from './Demo'
 import s from './Archive.module.css'
 export default function Inspector({ effect: e }: { effect: Effect }) {
   const [paused, stop] = useState(false),
     [key, restart] = useState(0),
     [full, expand] = useState(false)
+  const [tab, select] = useState(0)
+  const tabs = ['Preview', 'Code', 'Guide']
+  const values = defaults(e)
   const modal = useRef<HTMLDialogElement>(null)
   const preview = (
     <>
@@ -57,11 +63,38 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
       <dialog ref={modal} aria-label={e.title} className={s.full} onClose={() => expand(false)}>
         {full && preview}
       </dialog>
-      <ol>
-        {e.steps.map((step) => (
-          <li key={step}>{step}</li>
+      <div className={s.tabs} role="tablist" aria-label="Effect inspector">
+        {tabs.map((t, i) => (
+          <button
+            key={t}
+            id={'tab-' + t}
+            role="tab"
+            aria-controls="panel"
+            aria-selected={tab === i}
+            tabIndex={tab === i ? 0 : -1}
+            onClick={() => select(i)}
+            onKeyDown={(event) => {
+              if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
+              event.preventDefault()
+              const next =
+                event.key === 'Home'
+                  ? 0
+                  : event.key === 'End'
+                    ? tabs.length - 1
+                    : (tab + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+              select(next)
+              document.getElementById('tab-' + tabs[next])?.focus()
+            }}
+          >
+            {t}
+          </button>
         ))}
-      </ol>
+      </div>
+      <section role="tabpanel" id="panel" aria-labelledby={'tab-' + tabs[tab]}>
+        {tab === 0 && <p>{e.advice}</p>}
+        {tab === 1 && <Implementation effect={e} values={values} />}
+        {tab === 2 && <Guide effect={e} />}
+      </section>
     </div>
   )
 }
