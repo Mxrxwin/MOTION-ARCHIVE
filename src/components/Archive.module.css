@@ -343,3 +343,46 @@
   color: var(--signal);
   margin: 8px 0;
 }
+.params {
+  display: grid;
+  gap: 18px;
+}
+.params label {
+  display: grid;
+  grid-template-columns: 100px 1fr 64px;
+  gap: 8px;
+  align-items: center;
+}
+.params input {
+  accent-color: var(--signal);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.params input[type='color'] {
+  border: 0;
+  padding: 0;
+  height: 26px;
+  background: none;
+}
+.params input[type='checkbox'] {
+  justify-self: start;
+  width: 20px;
+  height: 20px;
+}
+.params output {
+  font: 13px var(--mono);
+  color: var(--dim);
+  text-align: right;
+}
+.params button {
+  font-size: 12px;
+}
+.params button:hover {
+  color: var(--signal);
+}
+.deps {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 11px/1.6 var(--mono);
+}

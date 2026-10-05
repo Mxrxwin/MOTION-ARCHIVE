@@ -1,0 +1,64 @@
+.teaser,
+.close,
+.footer {
+  border-top: 1px solid var(--edge);
+  padding-block: 10vh;
+}
+.teaser h2,
+.close h2 {
+  margin: 24px 0 44px;
+}
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.stage {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: radial-gradient(#ffffff20 1px, transparent 1px) center/18px 18px;
+  border: 1px solid var(--edge);
+  min-height: 300px;
+}
+.stage label {
+  padding: 20px;
+  font: 13px var(--mono);
+  border-top: 1px solid var(--edge);
+  background: var(--panel);
+}
+.stage input {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--signal);
+}
+.teaser > a,
+.close a {
+  margin-top: 28px;
+  width: fit-content;
+}
+.teaser > a:hover,
+.footer a:hover {
+  color: var(--signal);
+}
+.close {
+  padding-block: 16vh;
+}
+.footer {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  font-size: 14px;
+  padding-block: 32px;
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .footer {
+    gap: 18px;
+  }
+  .close h2 {
+    max-width: 9em;
+  }
+}

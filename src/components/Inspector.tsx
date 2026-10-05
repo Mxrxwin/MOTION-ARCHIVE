@@ -1,3 +1,4 @@
+import Parameters from './Parameters'
 import { useRef, useState } from 'react'
 import { Pause, Play, RotateCcw, Maximize, Minimize } from 'lucide-react'
 import type { Effect } from '@/effects/types'
@@ -12,12 +13,12 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
     [full, expand] = useState(false)
   const [tab, select] = useState(0)
   const tabs = ['Preview', 'Code', 'Guide']
-  const values = defaults(e)
+  const [values, update] = useState(() => defaults(e))
   const modal = useRef<HTMLDialogElement>(null)
   const preview = (
     <>
       <div data-live className={s.live}>
-        <Demo key={key} effect={e} paused={paused} />
+        <Demo values={values} key={key} effect={e} paused={paused} />
       </div>
       <div className={'row ' + s.controls}>
         <span className="mono">
@@ -59,6 +60,9 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
       </div>
       <h2>{e.title}</h2>
       <p>{e.description}</p>
+      <div className={s.deps}>
+        {e.technologies.join(' / ')} · {e.dependencies.join(', ') || 'React only'}
+      </div>
       {!full && preview}
       <dialog ref={modal} aria-label={e.title} className={s.full} onClose={() => expand(false)}>
         {full && preview}
@@ -91,7 +95,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
         ))}
       </div>
       <section role="tabpanel" id="panel" aria-labelledby={'tab-' + tabs[tab]}>
-        {tab === 0 && <p>{e.advice}</p>}
+        {tab === 0 && <Parameters effect={e} values={values} update={update} />}
         {tab === 1 && <Implementation effect={e} values={values} />}
         {tab === 2 && <Guide effect={e} />}
       </section>
