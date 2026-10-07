@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useSyncExternalStore, type ReactNode } fro
 import { LayoutGrid, List, Search, X, SlidersHorizontal, ArrowUpRight } from 'lucide-react'
 import { registry } from '@/effects/registry'
 import type { Effect } from '@/effects/types'
+import { Favorite, References, useArchive } from './Personal'
 import Demo from './Demo'
 import Inspector from './Inspector'
 import s from './Archive.module.css'
@@ -94,6 +95,7 @@ function Card({
           <ArrowUpRight size={17} />
         </button>
       </div>
+      <Favorite id={effect.id} title={effect.title} />
     </article>
   )
 }
@@ -133,7 +135,14 @@ export default function Archive() {
     else next.delete('effect')
     history.pushState(null, '', '/components' + (next.size ? '?' + next : ''))
   }
-  const pool = registry
+  const { saved } = useArchive()
+  const favorites = params.has('saved')
+  function showSaved(value: boolean) {
+    reset()
+    toggle(false)
+    history.pushState(null, '', value ? '/components?saved=1' : '/components')
+  }
+  const pool = favorites ? registry.filter((e) => saved.includes(e.id)) : registry
   const results = pool.filter(
     (e) =>
       (category === categories[0] || e.categories.includes(category)) &&
@@ -159,8 +168,9 @@ export default function Archive() {
         {categories.map((c, i) => (
           <button
             key={c}
-            aria-pressed={category === c}
+            aria-pressed={category === c && (!favorites || !!i)}
             onClick={() => {
+              if (!i && favorites) showSaved(false)
               filter(c)
               toggle(false)
             }}
@@ -169,6 +179,11 @@ export default function Archive() {
             <span>{pool.filter((e) => !i || e.categories.includes(c)).length}</span>
           </button>
         ))}
+        <h2 className="mono">Personal</h2>
+        <button aria-pressed={favorites} onClick={() => showSaved(!favorites)}>
+          Saved<span>{saved.length}</span>
+        </button>
+        <References />
         <h2 className="mono">Technology</h2>
         <select value={tech} aria-label="Technology" onChange={(e) => technology(e.target.value)}>
           <option value="">All technologies</option>
@@ -190,7 +205,7 @@ export default function Archive() {
       <section className={s.center} aria-label="Effect catalog">
         <div className={s.toolbar}>
           <div className="row">
-            <h1>{category}</h1>
+            <h1>{favorites ? 'Saved' : category}</h1>
             <span className="mono" aria-live="polite">
               {results.length}
             </span>
@@ -251,7 +266,16 @@ export default function Archive() {
         </div>
         {!results.length && (
           <div className={s.empty}>
-            <p>No effects match this search.</p>
+            <p>
+              {favorites && !pool.length
+                ? 'Bookmark an effect to save it here.'
+                : 'No effects match this search.'}
+            </p>
+            {favorites && (
+              <button className="action" onClick={() => showSaved(false)}>
+                Browse all effects
+              </button>
+            )}
             <button className="action" onClick={reset}>
               Reset filters
             </button>

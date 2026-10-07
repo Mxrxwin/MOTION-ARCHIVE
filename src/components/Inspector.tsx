@@ -1,3 +1,4 @@
+import { Favorite, Notes } from './Personal'
 import Parameters from './Parameters'
 import { useRef, useState } from 'react'
 import { Pause, Play, RotateCcw, Maximize, Minimize } from 'lucide-react'
@@ -12,7 +13,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
     [key, restart] = useState(0),
     [full, expand] = useState(false)
   const [tab, select] = useState(0)
-  const tabs = ['Preview', 'Code', 'Guide']
+  const tabs = ['Preview', 'Code', 'Guide', 'Notes']
   const [values, update] = useState(() => defaults(e))
   const modal = useRef<HTMLDialogElement>(null)
   const preview = (
@@ -58,6 +59,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
       <div className="mono">
         {e.id} / {e.categories.join(' · ')}
       </div>
+      <Favorite id={e.id} title={e.title} />
       <h2>{e.title}</h2>
       <p>{e.description}</p>
       <div className={s.deps}>
@@ -97,6 +99,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
       <section role="tabpanel" id="panel" aria-labelledby={'tab-' + tabs[tab]}>
         {tab === 0 && <Parameters effect={e} values={values} update={update} />}
         {tab === 1 && <Implementation effect={e} values={values} />}
+        {tab === 3 && <Notes id={e.id} />}
         {tab === 2 && <Guide effect={e} />}
       </section>
     </div>

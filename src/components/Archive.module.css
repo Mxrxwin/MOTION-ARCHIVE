@@ -386,3 +386,104 @@
   color: var(--muted);
   font: 11px/1.6 var(--mono);
 }
+.favorite {
+  background: var(--panel);
+}
+.favorite[aria-pressed='true'] {
+  color: var(--signal) !important;
+}
+.card .favorite {
+  position: absolute;
+  right: 10px;
+  bottom: 35px;
+  border: none;
+}
+.select > svg {
+  display: none;
+}
+.info {
+  padding-right: 44px;
+}
+.inspector .favorite {
+  float: right;
+  margin: 4px 0 8px 8px;
+}
+.notes,
+.references form {
+  display: grid;
+  gap: 12px;
+}
+.notes textarea,
+.references :is(input, textarea) {
+  display: block;
+  border: 1px solid var(--active);
+  background: var(--bg);
+  border-radius: 3px;
+  width: 100%;
+  resize: vertical;
+  padding: 10px;
+}
+.notes small {
+  color: var(--dim);
+}
+.references {
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  width: min(94%, 620px);
+  max-height: 92dvh;
+  padding: 24px;
+}
+.references::backdrop {
+  background: #000b;
+}
+.sidebar .references h2 {
+  font-size: 28px;
+  margin: 0 auto 0 0;
+}
+.references > div,
+.references form > div {
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.references p {
+  white-space: pre-wrap;
+  margin: 8px 0 16px;
+}
+.sidebar .references button {
+  width: auto;
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  height: 38px;
+}
+.sidebar .references button:global(.primary) {
+  color: var(--bg);
+}
+.references a,
+.upload {
+  color: var(--signal);
+  cursor: pointer;
+}
+.upload {
+  position: relative;
+  overflow: hidden;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 1px solid var(--signal);
+}
+.references article {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.references pre {
+  padding: 12px;
+  background: var(--bg);
+  overflow: auto;
+}
