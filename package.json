@@ -10,7 +10,8 @@
     "lint": "eslint src",
     "sources": "node scripts/sources.mjs",
     "predev": "npm run sources",
-    "prebuild": "npm run sources"
+    "prebuild": "npm run sources",
+    "test": "playwright test"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
