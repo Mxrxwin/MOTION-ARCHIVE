@@ -70,6 +70,7 @@ function Card({
       <div className={s.choose} onClick={onSelect}>
         {!list && (
           <div
+            inert={effect.id === 'E28' || effect.id === 'E25'}
             className={s.thumbnail}
             aria-hidden
             style={
