@@ -1,6 +1,14 @@
 'use client'
 import { useRef, useEffect, useState } from 'react'
-export default function Marquee({ paused = false, speed = 1, color = '#c7ff43' }) {
+export default function Marquee({
+  paused,
+  speed = 1,
+  color = '#c7ff43',
+}: {
+  paused?: boolean
+  speed?: number
+  color?: string
+}) {
   const track = useRef<HTMLDivElement>(null)
   const [hold, set] = useState(false)
   useEffect(() => {
@@ -8,7 +16,7 @@ export default function Marquee({ paused = false, speed = 1, color = '#c7ff43' }
       [{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }],
       { duration: 7000 / speed, iterations: Infinity },
     )
-    if (paused || hold || matchMedia('(prefers-reduced-motion: reduce)').matches) animation.pause()
+    if (hold || (paused ?? matchMedia('(prefers-reduced-motion: reduce)').matches)) animation.pause()
     return () => animation.cancel()
   }, [speed, paused, hold])
   return (

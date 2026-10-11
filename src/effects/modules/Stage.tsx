@@ -1,6 +1,6 @@
 'use client'
 import { Canvas } from '@react-three/fiber'
-import { Component, type ReactNode } from 'react'
+import { Component, useSyncExternalStore, type ReactNode } from 'react'
 type Props = { children: ReactNode; paused?: boolean; fallback: ReactNode }
 class Boundary extends Component<Props> {
   state = { failed: false }
@@ -21,8 +21,11 @@ function webGL() {
   }
   return supported
 }
+// Render the same fallback on the server and the first hydration pass.
+const subscribe = () => () => {}
 export function Stage({ children, paused, fallback }: Props) {
-  if (!webGL()) return fallback
+  const available = useSyncExternalStore(subscribe, webGL, () => false)
+  if (!available) return fallback
   return (
     <Boundary fallback={fallback}>
       <Canvas

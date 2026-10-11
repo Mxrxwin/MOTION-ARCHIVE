@@ -112,3 +112,55 @@ test('reduced motion and WebGL fallback retain navigation and artwork', async ({
   await p.getByRole('link', { name: /Wireframe morph/i }).click()
   await expect(p.locator('[data-live] canvas[width="1200"]')).toBeVisible()
 })
+
+test('landing scrub reverses, links resolve, and navigation cleans up pins', async ({ page: p }) => {
+  const errors: string[] = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  await p.goto('/')
+  await expect(p.locator('.pin-spacer')).toHaveCount(1)
+  await p.mouse.move(1100, 420)
+  await expect(p.getByText(/X 1100/)).toBeVisible()
+  const pin = p.locator('.pin-spacer')
+  const bounds = await pin.boundingBox()
+  const lab = pin.getByRole('link')
+  const names = ['Cursor Dot Grid', 'Interactive Cube Lattice', 'Particle Field', 'Dither Field']
+  for (const i of [0, 1, 2, 3, 2, 1, 0]) {
+    await p.evaluate((y) => scrollTo(0, y), bounds!.y + (900 * 2.55 * (i + 0.5)) / 4 - 76)
+    await expect(lab).toContainText(names[i])
+  }
+  const links = p.locator('main a[href*="?effect="]')
+  for (const a of await links.all()) {
+    const slug = (await a.getAttribute('href'))!.split('=')[1]
+    const response = await p.request.get('/source/' + slug + '.json')
+    expect((await response.json())[0].name).toBe(slug + '.tsx')
+  }
+  await lab.click()
+  await expect(p.locator('h2', { hasText: 'Cursor Dot Grid' })).toBeVisible()
+  await p.getByRole('link', { name: 'Index', exact: true }).first().click()
+  await expect(pin).toHaveCount(1)
+  expect(errors).toEqual([])
+})
+
+test('preview controls, keyboard tabs and scroll preservation', async ({ page: p }) => {
+  await p.goto('/components')
+  const button = (name: string) => p.getByRole('button', { name, exact: true })
+  await button('List').click()
+  const list = p.getByRole('region', { name: 'Effect catalog' })
+  const item = list.getByText('Text Scramble', { exact: true })
+  await item.scrollIntoViewIfNeeded()
+  const before = await list.evaluate((el) => el.scrollTop)
+  await item.click()
+  await expect(p.locator('h2', { hasText: 'Text Scramble' })).toBeVisible()
+  expect(await list.evaluate((el) => el.scrollTop)).toEqual(before)
+  await button('Pause').click()
+  await expect(button('Play')).toBeVisible()
+  await button('Restart').click()
+  await button('Expand').click()
+  await expect(p.getByRole('dialog')).toBeVisible()
+  await p.keyboard.press('Escape')
+  await expect(button('Expand')).toBeFocused()
+  await p.getByRole('tab', { name: 'Preview' }).press('ArrowRight')
+  await expect(p.locator('[role=tabpanel] code')).toBeVisible()
+  await p.keyboard.press('ArrowLeft')
+  await expect(p.locator('[data-live]')).toBeVisible()
+})

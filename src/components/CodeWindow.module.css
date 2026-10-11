@@ -27,13 +27,14 @@
   display: flex;
   flex: 1;
   overflow: auto;
-  gap: 14px;
+  gap: 2px 14px;
+  flex-wrap: wrap;
   scrollbar-width: thin;
 }
 .files button {
   font: 12px var(--mono);
   color: var(--dim);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   padding: 4px 0;
 }
 .files button[aria-pressed='true'] {
@@ -92,4 +93,9 @@
   .copy {
     font-size: 11px;
   }
+}
+
+.implementation > pre:first-of-type {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
