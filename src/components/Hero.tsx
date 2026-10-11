@@ -24,18 +24,19 @@ export default function Hero() {
       gsap
         .timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: ref.current, start: 'top top', end: '65% top', scrub: 0.18 },
+          scrollTrigger: { trigger: ref.current, start: 'top top', end: '36% top', scrub: 0.18 },
         })
         .to(
           scroll,
           {
             current: 1,
             onUpdate: () => {
-              tag.current!.textContent = scroll.current > 0.5 ? 'Diagram' : 'Live system'
+              if (tag.current) tag.current.textContent = scroll.current > 0.5 ? 'Diagram' : 'Live system'
             },
           },
           0,
         )
+        .to('[data-art]', { yPercent: 9 }, 0)
         .to('h1', { scale: 0.89, transformOrigin: 'left center', opacity: 0.45 }, 0)
       return () => {
         if (tag.current) tag.current.textContent = 'Live system'
@@ -87,7 +88,7 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div className={s.art}>
+      <div data-art className={s.art}>
         <Morph scroll={scroll} paused={paused || reduced || !visible} />
       </div>
       <div className={s.marks} aria-hidden>

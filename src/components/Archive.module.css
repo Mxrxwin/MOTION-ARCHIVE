@@ -487,3 +487,31 @@
   background: var(--bg);
   overflow: auto;
 }
+.tabs {
+  margin-top: 18px;
+}
+.sidebar button.compact {
+  display: none;
+}
+@media (max-width: 760px) {
+  .sidebar button.compact {
+    display: block;
+    margin: 16px 0 8px;
+    border: 1px solid var(--edge);
+    color: var(--signal);
+  }
+}
+@media (max-width: 374px) {
+  .tabs {
+    gap: 16px;
+  }
+  .toolbar h1 {
+    font-size: 19px;
+  }
+  .params label {
+    grid-template-columns: 76px 1fr 56px;
+  }
+  .params button {
+    font-size: 11px;
+  }
+}

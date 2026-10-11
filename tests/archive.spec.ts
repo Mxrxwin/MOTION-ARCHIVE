@@ -54,3 +54,61 @@ test('catalog selection, filters and copy', async ({ page: p, context }) => {
   await p.getByRole('tab', { name: 'Guide' }).click()
   await expect(p.getByText('How it works')).toBeVisible()
 })
+
+test('every module mounts with its source and parameter controls', async ({ page: p }) => {
+  test.setTimeout(120000)
+  const errors: string[] = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
+  await p.goto('/components')
+  await p.getByRole('button', { name: 'List', exact: true }).click()
+  const cards = p.locator('article')
+  await expect(cards).toHaveCount(28)
+  for (const card of await cards.all()) {
+    const label = card.locator('strong')
+    const name = await label.innerText()
+    await label.click()
+    const frame = p.locator('[data-live]')
+    await expect(p.locator('h2', { hasText: name })).toBeVisible()
+    await expect(frame.locator(':scope > div > *').first()).toBeVisible()
+    const slider = p.getByRole('slider').first()
+    if (await slider.count()) await slider.press('ArrowRight')
+    await frame.hover()
+    await p.getByRole('tab', { name: 'Code' }).click()
+    await expect(p.locator('[role=tabpanel] code')).toContainText('export default')
+    await p.getByRole('tab', { name: 'Preview' }).click()
+    expect(errors, name).toEqual([])
+  }
+})
+test('mobile drawer restores keyboard focus and history', async ({ page: p }) => {
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.goto('/components')
+  const button = p.locator('article button').first()
+  await button.focus()
+  await button.press('Enter')
+  await expect(p.getByRole('dialog')).toBeVisible()
+  await p.keyboard.press('Escape')
+  await expect(p.getByRole('dialog')).toHaveCount(0)
+  await expect(button).toBeFocused()
+  await p.goBack()
+  await expect(p.getByRole('dialog')).toBeVisible()
+})
+test('reduced motion and WebGL fallback retain navigation and artwork', async ({ page: p }) => {
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await p.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value: function (type: string, ...args: unknown[]) {
+        return type.startsWith('webgl') ? null : Reflect.apply(get, this, [type, ...args])
+      },
+    })
+  })
+  await p.goto('/')
+  await expect(p.locator('canvas[width="1200"]').first()).toBeVisible()
+  await expect(p.locator('.pin-spacer')).toHaveCount(0)
+  await expect(p.getByText('003 / Scroll lab')).toHaveCount(4)
+  await p.getByRole('link', { name: /Wireframe morph/i }).click()
+  await expect(p.locator('[data-live] canvas[width="1200"]')).toBeVisible()
+})

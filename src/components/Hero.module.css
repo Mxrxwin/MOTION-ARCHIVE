@@ -1,6 +1,6 @@
 .hero {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
   position: relative;
   isolation: isolate;
@@ -95,7 +95,7 @@
     max-width: 44vw;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .hero {
     height: auto;
     min-height: calc(100svh - var(--bar));
@@ -108,7 +108,7 @@
     transform: none;
   }
   .copy h1 {
-    font-size: 16.1vw;
+    font-size: min(16.1vw, 10svh);
     margin: 22px 0;
   }
   .copy p {
@@ -139,7 +139,7 @@
     grid-column: 1/-1;
     justify-self: center;
     width: min(99vw, 56svh);
-    min-width: 76vw;
+    min-width: min(76vw, 45svh);
   }
 }
 .tools {
@@ -195,7 +195,7 @@
 .marks svg:nth-child(n + 3) {
   top: 100%;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .hero {
     padding-bottom: 64px;
   }
@@ -208,9 +208,56 @@
     bottom: 16px;
   }
   .art {
-    width: min(94vw, 44svh);
+    width: min(94vw, 46svh);
   }
   .marks {
     display: none;
+  }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 4/5) {
+  .hero {
+    padding-top: 4vh;
+  }
+  .copy h1 {
+    font-size: 9.1svh;
+  }
+  .copy p {
+    max-width: none;
+  }
+  .copy p br {
+    display: block;
+  }
+  .links a {
+    font-size: 16px;
+    gap: 16px;
+  }
+  .links a:first-child {
+    padding: 0 20px;
+  }
+  .art {
+    justify-self: end;
+    width: min(80vw, 52svh);
+    margin-top: -4svh;
+  }
+  .coords {
+    display: flex;
+  }
+  .tools {
+    left: auto;
+    bottom: 24px;
+  }
+}
+@media (max-width: 365px) {
+  .links {
+    gap: 14px;
+  }
+  .links a:first-child {
+    padding: 0 8px;
+  }
+  .links a + a {
+    font-size: 12px;
+  }
+  .links svg {
+    width: 15px;
   }
 }

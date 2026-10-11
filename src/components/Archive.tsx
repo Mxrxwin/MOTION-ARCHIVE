@@ -114,6 +114,11 @@ export default function Archive() {
   const [list, layout] = useState(false),
     [open, toggle] = useState(false)
   const [active, activate] = useState('')
+  const favorites = params.has('saved')
+  const center = useRef<HTMLElement>(null)
+  useEffect(() => {
+    center.current?.scrollTo(0, 0)
+  }, [q, tech, difficulty, category, favorites])
   const input = useRef<HTMLInputElement>(null)
   const selected = registry.find((e) => e.slug === params.get('effect'))
   useEffect(() => {
@@ -137,7 +142,7 @@ export default function Archive() {
     history.pushState(null, '', '/components' + (next.size ? '?' + next : ''))
   }
   const { saved } = useArchive()
-  const favorites = params.has('saved')
+
   function showSaved(value: boolean) {
     reset()
     toggle(false)
@@ -163,8 +168,13 @@ export default function Archive() {
     level('')
   }
   return (
-    <main className={s.shell}>
-      <aside className={s.sidebar} data-open={open}>
+    <main
+      className={s.shell}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && !document.querySelector('dialog[open]')) toggle(false)
+      }}
+    >
+      <aside aria-label="Filters" className={s.sidebar} data-open={open}>
         <h2 className="mono">Categories</h2>
         {categories.map((c, i) => (
           <button
@@ -199,11 +209,14 @@ export default function Archive() {
             <option key={t}>{t}</option>
           ))}
         </select>
+        <button className={s.compact} onClick={() => toggle(false)}>
+          Show results ({results.length})
+        </button>
         <button className={s.reset} onClick={reset}>
           Reset filters
         </button>
       </aside>
-      <section className={s.center} aria-label="Effect catalog">
+      <section ref={center} className={s.center} aria-label="Effect catalog">
         <div className={s.toolbar}>
           <div className="row">
             <h1>{favorites ? 'Saved' : category}</h1>

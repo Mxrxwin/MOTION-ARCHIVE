@@ -23,13 +23,18 @@ function Lab({ frame }: { frame?: number }) {
         box = root.current!,
         ctx = c.getContext('2d')!
       const state = { value: frame === undefined ? 0 : frame * 0.25 + 0.12 }
+      let lastIndex = frame ?? 0
       let x = -1,
         y = -1
       function draw() {
         const p = state.value
         paintLab(ctx, p, x, y)
         box.style.setProperty('--progress', String(p))
-        select(Math.min(3, Math.floor(p * 4)))
+        const next = Math.min(3, Math.floor(p * 4))
+        if (frame === undefined && next !== lastIndex) {
+          lastIndex = next
+          select(next)
+        }
       }
       function resize() {
         const ratio = Math.min(1.5, devicePixelRatio)
@@ -49,7 +54,26 @@ function Lab({ frame }: { frame?: number }) {
         x = y = -1
         draw()
       }
-      if (frame === undefined) {
+      const motion = gsap.matchMedia()
+      if (frame !== undefined) {
+        motion.add('(prefers-reduced-motion: no-preference)', () => {
+          state.value = frame * 0.25 + 0.02
+          gsap.to(state, {
+            value: frame * 0.25 + 0.218,
+            ease: 'none',
+            onUpdate: draw,
+            scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true },
+          })
+          c.addEventListener('pointermove', point)
+          c.addEventListener('pointerleave', leave)
+          return () => {
+            state.value = frame * 0.25 + 0.12
+            leave()
+            c.removeEventListener('pointermove', point)
+            c.removeEventListener('pointerleave', leave)
+          }
+        })
+      } else {
         gsap.to(state, {
           value: 1,
           ease: 'none',
@@ -67,6 +91,7 @@ function Lab({ frame }: { frame?: number }) {
         c.addEventListener('pointerleave', leave)
       }
       return () => {
+        motion.revert()
         observer.disconnect()
         c.removeEventListener('pointermove', point)
         c.removeEventListener('pointerleave', leave)

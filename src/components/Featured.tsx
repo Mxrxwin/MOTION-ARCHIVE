@@ -17,12 +17,21 @@ function Feature({ effect: e }: { effect: Effect }) {
       onBlur={() => set(false)}
       onPointerLeave={() => set(false)}
     >
-      <div className={s.preview}>
-        <Demo
-          effect={e}
-          active={active}
-          values={e.id === 'E08' ? { ...defaults(e), progress: active ? 1 : 0.54 } : undefined}
-        />
+      <div
+        className={s.preview}
+        style={
+          e.engine === 'WebGL'
+            ? { background: 'var(--bg) center/cover url(/posters/' + e.slug + '.jpg)' }
+            : undefined
+        }
+      >
+        {(active || e.engine !== 'WebGL') && (
+          <Demo
+            effect={e}
+            active={active}
+            values={e.id === 'E08' ? { ...defaults(e), progress: active ? 1 : 0.54 } : undefined}
+          />
+        )}
       </div>
       <div className={s.caption}>
         <div className="mono">

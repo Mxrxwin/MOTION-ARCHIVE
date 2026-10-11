@@ -9,17 +9,20 @@ import { defaults } from '@/effects/types'
 import Demo from './Demo'
 import s from './Archive.module.css'
 export default function Inspector({ effect: e }: { effect: Effect }) {
-  const [paused, stop] = useState(false),
+  const [paused, stop] = useState(
+      () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
+    ),
     [key, restart] = useState(0),
     [full, expand] = useState(false)
   const [tab, select] = useState(0)
   const tabs = ['Preview', 'Code', 'Guide', 'Notes']
   const [values, update] = useState(() => defaults(e))
+  const trigger = useRef<HTMLButtonElement>(null)
   const modal = useRef<HTMLDialogElement>(null)
   const preview = (
     <>
       <div data-live className={s.live}>
-        <Demo values={values} key={key} effect={e} paused={paused} />
+        <Demo explicit values={values} key={key} effect={e} paused={paused} />
       </div>
       <div className={'row ' + s.controls}>
         <span className="mono">
@@ -40,6 +43,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
         </button>
         <button
           className="icon"
+          ref={full ? undefined : trigger}
           aria-label={full ? 'Collapse' : 'Expand'}
           onClick={() => {
             if (full) modal.current?.close()
@@ -65,8 +69,16 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
       <div className={s.deps}>
         {e.technologies.join(' / ')} · {e.dependencies.join(', ') || 'React only'}
       </div>
-      {!full && preview}
-      <dialog ref={modal} aria-label={e.title} className={s.full} onClose={() => expand(false)}>
+
+      <dialog
+        ref={modal}
+        aria-label={e.title}
+        className={s.full}
+        onClose={() => {
+          expand(false)
+          requestAnimationFrame(() => trigger.current?.focus())
+        }}
+      >
         {full && preview}
       </dialog>
       <div className={s.tabs} role="tablist" aria-label="Effect inspector">
@@ -97,6 +109,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
         ))}
       </div>
       <section role="tabpanel" id="panel" aria-labelledby={'tab-' + tabs[tab]}>
+        {tab === 0 && !full && preview}
         {tab === 0 && <Parameters effect={e} values={values} update={update} />}
         {tab === 1 && <Implementation effect={e} values={values} />}
         {tab === 3 && <Notes id={e.id} />}

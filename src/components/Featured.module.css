@@ -49,3 +49,6 @@
     grid-template-columns: 1fr;
   }
 }
+.preview > div {
+  background: #0e0f11;
+}
