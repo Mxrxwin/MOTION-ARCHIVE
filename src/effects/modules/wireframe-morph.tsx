@@ -1,4 +1,5 @@
 'use client'
+import type { Progress } from './progress'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { ShaderMaterial, Vector2, Color, AdditiveBlending } from 'three'
@@ -9,7 +10,7 @@ type Options = {
   paused?: boolean
   speed?: number
   intensity?: number
-  progress?: number
+  progress?: Progress
   color?: string
   scroll?: { current: number }
 }
@@ -69,7 +70,7 @@ function Shape({
       u.time.value += Math.min(0.06, dt) * speed
       u.cursor.value.lerp(pointer, 1 - Math.exp(-6 * dt))
     }
-    u.morph.value = scroll?.current ?? progress
+    u.morph.value = scroll?.current ?? (typeof progress === 'number' ? progress : progress.current)
     u.force.value = intensity
     u.tint.value.set(color)
     u.pixels.value = gl.getPixelRatio() * Math.max(1.25, size.width / 510)

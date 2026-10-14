@@ -6,6 +6,7 @@ import type { Effect } from '@/effects/types'
 import { Guide } from './Guide'
 import { Implementation } from './CodeWindow'
 import { defaults } from '@/effects/types'
+import { ScrollLoop } from './ScrollLoop'
 import Demo from './Demo'
 import s from './Archive.module.css'
 export default function Inspector({ effect: e }: { effect: Effect }) {
@@ -17,24 +18,44 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
   const [tab, select] = useState(0)
   const tabs = ['Preview', 'Code', 'Guide', 'Notes']
   const [values, update] = useState(() => defaults(e))
+  const [loop] = useState(() => (e.categories.includes('Scroll') ? new ScrollLoop() : undefined))
+  function snapshot() {
+    return loop && !paused ? { ...values, progress: Number(loop.current.toFixed(2)) } : values
+  }
+  function pause() {
+    if (loop) update(snapshot())
+    stop(true)
+  }
+  function setTab(index: number) {
+    if (tab === 0 && loop) update(snapshot())
+    select(index)
+  }
   const trigger = useRef<HTMLButtonElement>(null)
   const modal = useRef<HTMLDialogElement>(null)
   const preview = (
     <>
       <div data-live className={s.live}>
-        <Demo explicit values={values} key={key} effect={e} paused={paused} />
+        <Demo playback={loop} explicit values={values} key={key} effect={e} paused={paused} />
       </div>
       <div className={'row ' + s.controls}>
         <span className="mono">
           {e.engine} / {e.difficulty}
         </span>
-        <button className="icon" aria-label={paused ? 'Play' : 'Pause'} onClick={() => stop(!paused)}>
+        <button
+          className="icon"
+          aria-label={paused ? 'Play' : 'Pause'}
+          onClick={() => {
+            if (!paused) return pause()
+            stop(false)
+          }}
+        >
           {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>
         <button
           className="icon"
           aria-label="Restart"
           onClick={() => {
+            loop?.seek(0)
             restart(key + 1)
             stop(false)
           }}
@@ -90,7 +111,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
             aria-controls="panel"
             aria-selected={tab === i}
             tabIndex={tab === i ? 0 : -1}
-            onClick={() => select(i)}
+            onClick={() => setTab(i)}
             onKeyDown={(event) => {
               if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
               event.preventDefault()
@@ -100,7 +121,7 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
                   : event.key === 'End'
                     ? tabs.length - 1
                     : (tab + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
-              select(next)
+              setTab(next)
               document.getElementById('tab-' + tabs[next])?.focus()
             }}
           >
@@ -110,7 +131,28 @@ export default function Inspector({ effect: e }: { effect: Effect }) {
       </div>
       <section role="tabpanel" id="panel" aria-labelledby={'tab-' + tabs[tab]}>
         {tab === 0 && !full && preview}
-        {tab === 0 && <Parameters effect={e} values={values} update={update} />}
+        {tab === 0 && (
+          <Parameters
+            effect={e}
+            values={values}
+            update={update}
+            loop={paused ? undefined : loop}
+            snapshot={snapshot}
+            onSeek={(position) => {
+              loop?.seek(position)
+              update({ ...values, progress: position })
+              stop(true)
+            }}
+            onReset={() => {
+              const initial = defaults(e)
+              if (loop) {
+                loop.seek(paused ? Number(initial.progress) : 0)
+                if (!paused) restart(key + 1)
+              }
+              update(initial)
+            }}
+          />
+        )}
         {tab === 1 && <Implementation effect={e} values={values} />}
         {tab === 3 && <Notes id={e.id} />}
         {tab === 2 && <Guide effect={e} />}

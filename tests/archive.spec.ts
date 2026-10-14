@@ -164,3 +164,45 @@ test('preview controls, keyboard tabs and scroll preservation', async ({ page: p
   await p.keyboard.press('ArrowLeft')
   await expect(p.locator('[data-live]')).toBeVisible()
 })
+
+test('scroll previews advance for one second and hold for two before repeating', async ({ page }) => {
+  await page.goto('/components?effect=scroll-progress-line')
+  const slider = page.getByRole('slider', { name: 'Scroll progress' })
+  const line = page.locator('[data-live] [data-fill]')
+  await expect(slider).toBeVisible()
+  await expect(line).toBeAttached()
+  await page.getByRole('button', { name: 'Restart' }).click()
+  const samples = await slider.evaluate(async (el) => {
+    const start = performance.now()
+    const frames: { time: number; value: number; width: number; text: string }[] = []
+    while (performance.now() - start < 3450) {
+      await new Promise(requestAnimationFrame)
+      const bar = document.querySelector<HTMLElement>('[data-live] [data-fill]')
+      if (!bar) continue
+      frames.push({
+        time: performance.now() - start,
+        value: (el as HTMLInputElement).valueAsNumber,
+        width: bar.getBoundingClientRect().width / bar.parentElement!.getBoundingClientRect().width,
+        text: el.parentElement!.querySelector('output')!.value,
+      })
+    }
+    return frames
+  })
+  const end = samples.find((s) => s.value === 1)!
+  const next = samples.find((s) => s.time > end.time && s.value < 0.5)!
+  expect(end.time).toBeGreaterThan(800)
+  expect(end.time).toBeLessThan(1200)
+  expect(next.time - end.time).toBeGreaterThan(1850)
+  expect(next.time - end.time).toBeLessThan(2150)
+  expect(
+    samples.filter((s) => s.time >= end.time && s.time < next.time).every((s) => s.text === '1.00'),
+  ).toBe(true)
+  expect(samples.some((s) => s.value > 0.4 && s.value < 0.6)).toBe(true)
+  expect(samples.every((s) => Math.abs(s.value - s.width) < 0.012)).toBe(true)
+  await slider.fill('0.37')
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+  await page.waitForTimeout(300)
+  await expect(slider).toHaveValue('0.37')
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect(slider).toHaveValue('1')
+})

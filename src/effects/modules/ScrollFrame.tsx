@@ -1,11 +1,12 @@
 'use client'
+import type { Progress } from './progress'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useRef, type ReactNode } from 'react'
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 type Options = {
-  progress?: number
+  progress?: Progress
   paused?: boolean
   children: ReactNode
   animate: (target: HTMLDivElement) => gsap.core.Timeline
@@ -37,9 +38,11 @@ export function ScrollFrame({ progress, paused, children, animate }: Options) {
   )
   useGSAP(
     () => {
-      if (driven) timeline.current?.progress(progress!)
+      const tl = timeline.current!
+      if (typeof progress === 'object') return progress.subscribe((value) => tl.progress(value))
+      if (progress !== undefined) tl.progress(progress)
     },
-    { dependencies: [animate, progress, paused] },
+    { dependencies: [animate, progress, paused], revertOnUpdate: true },
   )
   return (
     <div

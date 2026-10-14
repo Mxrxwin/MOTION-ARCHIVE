@@ -1,16 +1,18 @@
 'use client'
+import type { Progress } from './progress'
 import { useFrame } from '@react-three/fiber'
 import { Group, DoubleSide } from 'three'
 import { useRef } from 'react'
 import { Stage } from './Stage'
-type Options = { paused?: boolean; progress?: number; speed?: number }
+type Options = { paused?: boolean; progress?: Progress; speed?: number }
 function Scene({ paused, progress = 0.4, speed = 1 }: Options) {
   const time = useRef(0)
   const carousel = useRef<Group>(null!)
   useFrame(({ pointer }, dt) => {
     if (!paused) time.current += Math.min(dt, 0.05) * speed
     const t = time.current
-    carousel.current.rotation.y = -progress * Math.PI * 2
+    carousel.current.rotation.y =
+      -(typeof progress === 'number' ? progress : progress.current) * Math.PI * 2
     carousel.current.rotation.x = 0.1 * pointer.y + 0.055 * Math.sin(t)
   })
   return (

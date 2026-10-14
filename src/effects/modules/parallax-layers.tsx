@@ -1,4 +1,5 @@
 'use client'
+import type { Progress } from './progress'
 import { gsap } from 'gsap'
 import { ScrollFrame } from './ScrollFrame'
 export default function Layers({
@@ -6,7 +7,7 @@ export default function Layers({
   paused = false,
   intensity = 1,
 }: {
-  progress?: number
+  progress?: Progress
   paused?: boolean
   intensity?: number
 }) {

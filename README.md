@@ -15,7 +15,7 @@ Open [the index](http://localhost:3000/) or [the workbench](http://localhost:300
 
 - Move over the point cloud, scroll through the four scenes, then open a study by its title.
 - Search with Cmd/Ctrl+K. Use `/components?effect=wireframe-morph` to share a selection. The URL stores the effect, while controls are temporary.
-- Use arrow keys between inspector tabs. For scroll studies, move the progress slider. Under Code, save each file under its displayed name. Copy all files adds filename comments as separators. Usage reflects current values.
+- Use arrow keys between inspector tabs. Scroll previews run from 0.00 to 1.00 in one second and hold the last frame for two seconds. Scrub the progress slider to pause at a specific frame. Play resumes the loop and Restart begins at zero. Under Code, save each file under its displayed name. Copy all files adds filename comments as separators. Usage reflects current values.
 - Open Saved or use `/components?saved=1`. Open My references from the sidebar or the mobile filter panel to manage personal records and export or import JSON.
 
 ## Production and checks

@@ -4,7 +4,7 @@ import { Copy, Check } from 'lucide-react'
 import type { Effect, Values } from '@/effects/types'
 import s from './CodeWindow.module.css'
 type FileSource = { name: string; html: string; text: string }
-export function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
+export function CopyButton({ text, label = 'Copy' }: { text: string | (() => string); label?: string }) {
   const [status, set] = useState('')
   useEffect(() => {
     if (!status) return
@@ -17,7 +17,7 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
       aria-live="polite"
       onClick={async () => {
         try {
-          await navigator.clipboard.writeText(text)
+          await navigator.clipboard.writeText(typeof text === 'function' ? text() : text)
           set('Copied')
         } catch {
           set('Copy failed. Select text.')

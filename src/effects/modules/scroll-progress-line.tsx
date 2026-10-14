@@ -1,4 +1,5 @@
 'use client'
+import type { Progress } from './progress'
 import { gsap } from 'gsap'
 import { ScrollFrame } from './ScrollFrame'
 export default function ProgressLine({
@@ -6,7 +7,7 @@ export default function ProgressLine({
   paused = false,
   color = '#c7ff43',
 }: {
-  progress?: number
+  progress?: Progress
   paused?: boolean
   color?: string
 }) {
@@ -17,11 +18,11 @@ export default function ProgressLine({
       animate={(el) =>
         gsap
           .timeline()
-          .from(el.querySelector('div div'), { scaleX: 0, transformOrigin: 'left', ease: 'none' })
+          .from(el.querySelector('[data-fill]'), { scaleX: 0, transformOrigin: 'left', ease: 'none' })
       }
     >
       <div style={{ height: 6, width: '80%', background: '#333' }}>
-        <div style={{ height: '100%', background: color }} />
+        <div data-fill style={{ height: '100%', background: color }} />
       </div>
     </ScrollFrame>
   )

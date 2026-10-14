@@ -1,4 +1,5 @@
 'use client'
+import type { Progress } from './progress'
 import { gsap } from 'gsap'
 import { ScrollFrame } from './ScrollFrame'
 export default function ScrollText({
@@ -7,7 +8,7 @@ export default function ScrollText({
   stagger = 0.25,
   color = '#f2f2f0',
 }: {
-  progress?: number
+  progress?: Progress
   paused?: boolean
   stagger?: number
   color?: string

@@ -58,6 +58,7 @@ function Card({
   activate: (id: string) => void
   list: boolean
 }) {
+  const scroll = effect.categories.includes('Scroll')
   return (
     <article
       onPointerEnter={() => activate(effect.id)}
@@ -79,7 +80,9 @@ function Card({
                 : undefined
             }
           >
-            {(active || effect.engine !== 'WebGL') && <Demo effect={effect} active={active} />}
+            {(active || effect.engine !== 'WebGL') && (
+              <Demo effect={effect} active={active || scroll} playback={scroll ? true : undefined} />
+            )}
           </div>
         )}
         <button className={s.select} aria-pressed={selected}>

@@ -1,4 +1,5 @@
 'use client'
+import type { Progress } from './progress'
 import { gsap } from 'gsap'
 import { ScrollFrame } from './ScrollFrame'
 export default function Gallery({
@@ -6,7 +7,7 @@ export default function Gallery({
   paused = false,
   color = '#c7ff43',
 }: {
-  progress?: number
+  progress?: Progress
   paused?: boolean
   color?: string
 }) {
