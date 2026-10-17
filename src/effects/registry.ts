@@ -42,6 +42,15 @@ const progress = (initial = 0.5) =>
     'Scrub from the first frame (0) to the last (1).',
   )
 const ice = color('#e5ebff')
+const glyphs = range(
+  'size',
+  'Glyph size',
+  8,
+  5,
+  16,
+  1,
+  'Text cell height at standard preview size. Smaller glyphs increase detail.',
+)
 function entry(
   id: number,
   title: string,
@@ -309,7 +318,7 @@ export const registry: Effect[] = [
   entry(
     22,
     'ASCII Renderer',
-    'Backgrounds|Typography',
+    'Backgrounds|Typography|ASCII',
     'Canvas',
     2,
     [speed(), color()],
@@ -429,5 +438,38 @@ export const registry: Effect[] = [
     'Measure the previous marker rectangle.|Move its left edge to the selected segment.|Invert the change and animate back into place with Flip.',
     'Use for mutually exclusive views. Keep each option keyboard focusable.',
     true,
+  ),
+  entry(
+    29,
+    'ASCII Saturn',
+    'ASCII|Typography',
+    'Canvas',
+    2,
+    [speed(), glyphs, color('#ffcf94')],
+    'Tilt a ringed planet printed in amber characters.',
+    'Rotate the local coordinates with the pointer.|Solve the visible hemisphere and test the depth of each ring.|Map the surface bands, shadows and gaps to a density ramp.',
+    'Use for a terminal illustration. Large glyphs can hide the narrow ring division.',
+  ),
+  entry(
+    30,
+    'ASCII Butterfly',
+    'ASCII|Typography',
+    'Canvas',
+    2,
+    [speed(), glyphs, color('#b5f9ec')],
+    'Steer a butterfly with beating wings and patterned eyespots.',
+    'Reflect the sample around the body axis.|Build two lobes per wing and shorten their projected width as they flap.|Shade the veins and spots with a fixed glyph palette.',
+    'Use as a responsive emblem. Leave horizontal space for the full wingspan.',
+  ),
+  entry(
+    31,
+    'ASCII Helix',
+    'ASCII|Typography',
+    'Canvas',
+    2,
+    [speed(), glyphs, color()],
+    'Spin two strands of type around a shared axis.',
+    'Offset the phase from pointer position and time.|Project opposing strands and link their silhouettes at regular intervals.|Increase character density as a strand rotates toward the viewer.',
+    'Use for a science illustration. Keep cells small enough to resolve individual rungs.',
   ),
 ].sort((a, b) => a.id.localeCompare(b.id))
