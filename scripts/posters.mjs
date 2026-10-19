@@ -10,7 +10,9 @@ try {
   page.on('console', (m) => {
     if (m.type() === 'error') console.error(m.text())
   })
-  for (const e of registry.filter((e) => e.engine === 'WebGL')) {
+  for (const e of registry.filter(
+    (e) => e.engine === 'WebGL' && (process.argv.length === 2 || process.argv.slice(2).includes(e.slug)),
+  )) {
     await page.goto((process.env.BASE_URL ?? 'http://localhost:3000') + '/components?effect=' + e.slug)
     const frame = page.locator('[data-live]')
     await frame.locator('canvas[data-engine]').waitFor({ timeout: 12000 })
