@@ -1,6 +1,6 @@
 # Motion Archive
 
-A local-first library of 34 interactive frontend effects. The index is a live demonstration. The archive pairs each running example with controls, copyable TypeScript, an integration guide and private notes.
+A local-first library of 36 interactive frontend effects. The index is a live demonstration. The archive pairs each running example with controls, copyable TypeScript, an integration guide and private notes.
 
 ## Run locally
 

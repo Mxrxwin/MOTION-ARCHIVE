@@ -65,7 +65,7 @@ test('every module mounts with its source and parameter controls', async ({ page
   await p.goto('/components')
   await p.getByRole('button', { name: 'List', exact: true }).click()
   const cards = p.locator('article')
-  await expect(cards).toHaveCount(34)
+  await expect(cards).toHaveCount(36)
   for (const card of await cards.all()) {
     const label = card.locator('strong')
     const name = await label.innerText()
