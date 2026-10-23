@@ -6,6 +6,7 @@ void projectSurface(vec3 p, vec3 n) {
   eyePosition=(modelViewMatrix*vec4(p,1.)).xyz;
   eyeNormal=normalMatrix*n;
   gl_Position=projectionMatrix*vec4(eyePosition,1.);
+  gl_Position.xy*=min(1.,projectionMatrix[1][1]/projectionMatrix[0][0]);
 }
 `
 export const reflection = `
