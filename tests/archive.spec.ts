@@ -206,3 +206,43 @@ test('scroll previews advance for one second and hold for two before repeating',
   await page.getByRole('button', { name: 'Play', exact: true }).click()
   await expect(slider).toHaveValue('1')
 })
+
+test('hero cycles through live scenes, carries pause across switches and opens the selected study', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const next = page.getByRole('button', { name: 'Next scene' })
+  const prev = page.getByRole('button', { name: 'Previous scene' })
+  await page.getByRole('button', { name: 'Pause animation' }).click()
+  await next.click()
+  await expect(page.locator('[data-art=particle-tide] canvas[data-engine]')).toBeVisible()
+  await page.getByRole('button', { name: 'Play animation' }).click()
+  await next.click()
+  await expect(page.locator('[data-art=iris-torus] canvas[data-engine]')).toBeVisible()
+  await next.click()
+  await expect(page.getByRole('link', { name: /Wireframe morph/i })).toBeVisible()
+  await prev.click()
+  await page.getByRole('link', { name: /Iris Torus/i }).click()
+  await expect(page.locator('h2', { hasText: 'Iris Torus' })).toBeVisible()
+  await expect(page.locator('[data-live] canvas[data-engine]')).toBeVisible()
+})
+
+test('ASCII and realism collections filter the catalog', async ({ page }) => {
+  await page.goto('/components')
+  await page.getByRole('button', { name: /^ASCII/ }).click()
+  await expect(page.locator('article strong')).toHaveText([
+    'ASCII Renderer',
+    'ASCII Saturn',
+    'ASCII Butterfly',
+    'ASCII Helix',
+  ])
+  await page.getByRole('button', { name: /^Realism/ }).click()
+  await expect(page.locator('article strong')).toHaveText([
+    'Iris Torus',
+    'Chrome Bloom',
+    'Crystal Lens',
+    'Lunar Relief',
+  ])
+  await page.locator('article').getByText('Lunar Relief', { exact: true }).click()
+  await expect(page.locator('[data-live] canvas[data-engine]')).toBeVisible()
+})

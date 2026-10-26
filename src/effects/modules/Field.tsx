@@ -9,6 +9,7 @@ export type FieldOptions = {
   intensity?: number
   color?: string
   paused?: boolean
+  poster?: string
   scroll?: { current: number }
 }
 type Props = FieldOptions & {
@@ -83,8 +84,9 @@ export function Field(props: Props) {
           style={{
             width: '100%',
             height: '100%',
-            background:
-              'radial-gradient(circle,' + props.color + ' 1px,transparent 1.5px) center / 12px 12px',
+            background: props.poster
+              ? 'url(' + props.poster + ') center / contain no-repeat'
+              : 'radial-gradient(circle,' + props.color + ' 1px,transparent 1.5px) center / 12px 12px',
           }}
         />
       }

@@ -1,7 +1,9 @@
 'use client'
 import { gsap, useGSAP } from './scroll'
 import Link from 'next/link'
-import { ArrowUpRight, ArrowDown } from 'lucide-react'
+import { ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { href } from '@/effects/types'
+import { registry } from '@/effects/registry'
 import KnotPoster from '@/effects/modules/KnotPoster'
 import s from './Hero.module.css'
 import { useRef, useState } from 'react'
@@ -12,11 +14,21 @@ const Morph = dynamic(() => import('@/effects/modules/wireframe-morph'), {
   ssr: false,
   loading: () => <KnotPoster />,
 })
+const Tide = dynamic(() => import('@/effects/modules/particle-tide'), { ssr: false })
+const Iris = dynamic(() => import('@/effects/modules/iris-torus'), { ssr: false })
+const scenes = ['wireframe-morph', 'particle-tide', 'iris-torus'].map((slug) =>
+  registry.find((e) => e.slug === slug)!,
+)
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
   const { visible, reduced } = useMotion(ref)
   const [paused, setPaused] = useState(false)
+  const [index, switchScene] = useState(0)
+  const scene = scenes[index]
+  const step = (delta: number) => switchScene((i) => (i + delta + scenes.length) % scenes.length)
   const scroll = useRef(0)
+  const motion = { scroll, paused: paused || reduced || !visible }
+  const poster = '/posters/' + scene.slug + '.jpg'
   const tag = useRef<HTMLSpanElement>(null)
   useGSAP(
     () => {
@@ -31,7 +43,9 @@ export default function Hero() {
           {
             current: 1,
             onUpdate: () => {
-              if (tag.current) tag.current.textContent = scroll.current > 0.5 ? 'Diagram' : 'Live system'
+              if (tag.current)
+                tag.current.textContent =
+                  scroll.current > 0.5 ? (index === 0 ? 'Diagram' : 'Scroll') : 'Live system'
             },
           },
           0,
@@ -42,7 +56,7 @@ export default function Hero() {
         if (tag.current) tag.current.textContent = 'Live system'
       }
     },
-    { scope: ref, dependencies: [reduced, paused], revertOnUpdate: true },
+    { scope: ref, dependencies: [reduced, paused, index], revertOnUpdate: true },
   )
   const coords = useRef<HTMLSpanElement>(null)
   return (
@@ -88,8 +102,12 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div data-art className={s.art}>
-        <Morph scroll={scroll} paused={paused || reduced || !visible} />
+      <div data-art={scene.slug} className={s.art}>
+        <div key={scene.slug} className={s.stage}>
+          {scene.slug === 'wireframe-morph' && <Morph {...motion} />}
+          {scene.slug === 'particle-tide' && <Tide {...motion} poster={poster} />}
+          {scene.slug === 'iris-torus' && <Iris {...motion} poster={poster} />}
+        </div>
       </div>
       <div className={s.marks} aria-hidden>
         {[0, 1, 2, 3].map((i) => (
@@ -101,18 +119,26 @@ export default function Hero() {
         <span ref={coords}>X 0000{'   '}Y 0000</span>
       </div>
       <div className={s.tools + ' row'}>
-        <Link href="/components?effect=wireframe-morph" className="mono row">
-          <span>E13</span> Wireframe morph <ArrowUpRight size={15} />
+        <Link href={href(scene.slug)} className="mono row" aria-live="polite" aria-atomic="true">
+          <span>{scene.id}</span> {scene.title} <ArrowUpRight size={15} />
         </Link>
-        {!reduced && (
-          <button
-            className="icon"
-            aria-label={paused ? 'Play animation' : 'Pause animation'}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play size={16} /> : <Pause size={16} />}
+        <div className={s.transport + ' row'}>
+          <button className="icon" aria-label="Previous scene" onClick={() => step(-1)}>
+            <ChevronLeft size={17} />
           </button>
-        )}
+          {!reduced && (
+            <button
+              className="icon"
+              aria-label={paused ? 'Play animation' : 'Pause animation'}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play size={16} /> : <Pause size={16} />}
+            </button>
+          )}
+          <button className="icon" aria-label="Next scene" onClick={() => step(1)}>
+            <ChevronRight size={17} />
+          </button>
+        </div>
       </div>
     </section>
   )

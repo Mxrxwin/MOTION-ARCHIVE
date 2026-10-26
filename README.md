@@ -13,7 +13,7 @@ npm run dev
 
 Open [the index](http://localhost:3000/) or [the workbench](http://localhost:3000/components). No API keys, environment files, account or database are required.
 
-- Move over the point cloud, scroll through the four scenes, then open a study by its title.
+- Use the arrows on the index to switch between Wireframe Morph, Particle Tide and Iris Torus. Move the pointer, scroll to transform each scene, or open its study by title. The pause setting carries across switches.
 - Search with Cmd/Ctrl+K. Use `/components?effect=wireframe-morph` to share a selection. The URL stores the effect, while controls are temporary.
 - Use arrow keys between inspector tabs. Scroll previews run from 0.00 to 1.00 in one second and hold the last frame for two seconds. Scrub the progress slider to pause at a specific frame. Play resumes the loop and Restart begins at zero. Under Code, save each file under its displayed name. Copy all files adds filename comments as separators. Usage reflects current values.
 - Open Saved or use `/components?saved=1`. Open My references from the sidebar or the mobile filter panel to manage personal records and export or import JSON.
@@ -39,7 +39,8 @@ For installed Chrome use `CHROME_CHANNEL=chrome npm test`. Set `BASE_URL` for a 
 ## Architecture
 
 - Next.js App Router and strict React TypeScript. Shared tokens and Geist font variables live in `src/app/globals.css`. CSS modules define each surface.
-- `src/components/Hero.tsx` drives an R3F point cloud. Equal-length position buffers allow the vertex shader to interpolate into a diagram. A Canvas rendering of the same geometry covers loading and WebGL fallback.
+- `src/components/Hero.tsx` mounts one R3F scene at a time. Wireframe Morph drives a point cloud. Equal-length position buffers allow the vertex shader to interpolate into a diagram. A Canvas rendering of the same geometry covers loading and WebGL fallback.
+- The ASCII studies map sampled brightness to glyphs on Canvas. Particle Tide, Stellar Passage and Contour Peaks share a GLSL animation clock and pointer smoothing in `Field.tsx`. The Realism group uses procedural geometry, studio reflections, approximate refraction and lunar surface shading. No external models or texture downloads are required.
 - `Story.tsx` uses a scoped GSAP ScrollTrigger. `paintLab.ts` projects a grid, lattice, particle torus and ordered dither onto a continuous Canvas 2D stage. Its linked studies show the techniques in isolation. Narrow screens use unpinned stages.
 - `Archive.tsx` owns search, filters and URL selection. The center results and wide inspector scroll independently. The narrow inspector uses a native modal dialog.
 - `Demo.tsx` lazy-loads reusable modules by slug. Effects own their drawing code and depend only on sibling helpers and the packages listed in the inspector.

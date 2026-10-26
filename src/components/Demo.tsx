@@ -43,6 +43,7 @@ function Demo({
           {loop && !stopped && <Playback loop={loop} />}
           <Module
             {...(values ?? defaults(effect))}
+            {...(effect.engine === 'WebGL' ? { poster: '/posters/' + effect.slug + '.jpg' } : {})}
             {...(loop && !stopped ? { progress: loop } : {})}
             paused={stopped}
           />

@@ -261,3 +261,61 @@
     width: 15px;
   }
 }
+.stage {
+  height: 100%;
+  animation: reveal 0.44s ease-out both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.transport {
+  gap: 5px;
+}
+.art[data-art='particle-tide'] {
+  width: 100%;
+  right: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  mask-image:
+    linear-gradient(100deg, transparent 15%, #0002 41%, black 65%),
+    linear-gradient(black 68%, transparent 99%);
+  mask-composite: intersect;
+}
+.art[data-art='iris-torus'] {
+  width: min(47vw, 78svh);
+  right: 2vw;
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .art[data-art='iris-torus'] {
+    width: min(92vw, 45svh);
+    right: auto;
+  }
+  .art[data-art='particle-tide'] {
+    width: 100vw;
+    height: min(96vw, 46svh);
+    justify-self: center;
+    mask-image: linear-gradient(transparent, black 23%, black 69%, transparent);
+  }
+}
+@media (max-width: 390px) {
+  .tools {
+    gap: 5px;
+  }
+  .tools a {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .tools a span {
+    padding-right: 6px;
+  }
+  .transport {
+    gap: 3px;
+  }
+}
