@@ -1,6 +1,13 @@
 'use client'
 import { useSearchParams } from 'next/navigation'
-import { useState, useRef, useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import {
+  useState,
+  useRef,
+  useEffect,
+  useLayoutEffect,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react'
 import { LayoutGrid, List, Search, X, SlidersHorizontal, ArrowUpRight } from 'lucide-react'
 import { registry } from '@/effects/registry'
 import type { Effect } from '@/effects/types'
@@ -19,7 +26,7 @@ function watch(fn: () => void) {
 }
 function Drawer({ children, close }: { children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
     return () => dialog.close()
@@ -29,7 +36,11 @@ function Drawer({ children, close }: { children: ReactNode; close: () => void })
       ref={ref}
       className={s.drawer}
       aria-label="Effect details"
-      onCancel={close}
+      onCancel={(event) => {
+        // Keep the dialog visible until the URL update unmounts it and restores focus.
+        event.preventDefault()
+        close()
+      }}
       onClick={(e) => {
         if (e.target === ref.current) close()
       }}
