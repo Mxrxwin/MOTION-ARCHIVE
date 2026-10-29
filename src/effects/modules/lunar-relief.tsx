@@ -9,7 +9,7 @@ varying vec3 rock;
 void main(){
   rock=position;
   vec3 p=position;
-  p.xz=spin(.086*t)*p.xz;
+  p.xz=spin(.086*t+.68*scroll)*p.xz;
   projectSurface(p,p);
 }`
 const fragment = `
@@ -47,7 +47,7 @@ void main(){
   float h=.019*plain+.001*grain+.0028*noise(p*34.)+.126*basins;
   vec3 displaced=eyePosition+n*amount*h;
   vec3 bump=normalize(cross(dFdx(displaced),dFdy(displaced)));
-  vec3 light=normalize(vec3(-.85+pointer.x, .32+pointer.y, .28+.72*pointer.x));
+  vec3 light=normalize(vec3(-.85+pointer.x, .32+pointer.y, .28+.72*pointer.x-1.15*scroll));
   float sun=max(dot(light,bump),0.)*smoothstep(-.12,.06,dot(light,n));
   float dust=mix(.43,1.,smoothstep(.52,.81,plain))*(.68+.34*grain)+.35*basins;
   vec3 shadow=vec3(.037,.052,.085)*(.8+.32*bump.y);

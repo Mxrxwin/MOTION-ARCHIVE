@@ -16,7 +16,8 @@ const Morph = dynamic(() => import('@/effects/modules/wireframe-morph'), {
 })
 const Tide = dynamic(() => import('@/effects/modules/particle-tide'), { ssr: false })
 const Iris = dynamic(() => import('@/effects/modules/iris-torus'), { ssr: false })
-const scenes = ['wireframe-morph', 'particle-tide', 'iris-torus'].map((slug) =>
+const Moon = dynamic(() => import('@/effects/modules/lunar-relief'), { ssr: false })
+const scenes = ['wireframe-morph', 'lunar-relief', 'particle-tide', 'iris-torus'].map((slug) =>
   registry.find((e) => e.slug === slug)!,
 )
 export default function Hero() {
@@ -105,8 +106,9 @@ export default function Hero() {
       <div data-art={scene.slug} className={s.art}>
         <div key={scene.slug} className={s.stage}>
           {scene.slug === 'wireframe-morph' && <Morph {...motion} />}
+          {scene.slug === 'lunar-relief' && <Moon {...motion} poster={poster} />}
           {scene.slug === 'particle-tide' && <Tide {...motion} poster={poster} />}
-          {scene.slug === 'iris-torus' && <Iris {...motion} poster={poster} />}
+          {scene.slug === 'iris-torus' && <Iris {...motion} poster={poster} intensity={0.1} />}
         </div>
       </div>
       <div className={s.marks} aria-hidden>

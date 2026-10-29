@@ -288,12 +288,12 @@
     linear-gradient(black 68%, transparent 99%);
   mask-composite: intersect;
 }
-.art[data-art='iris-torus'] {
+.art:is([data-art='iris-torus'], [data-art='lunar-relief']) {
   width: min(47vw, 78svh);
   right: 2vw;
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
-  .art[data-art='iris-torus'] {
+  .art:is([data-art='iris-torus'], [data-art='lunar-relief']) {
     width: min(92vw, 45svh);
     right: auto;
   }

@@ -215,6 +215,12 @@ test('hero cycles through live scenes, carries pause across switches and opens t
   const prev = page.getByRole('button', { name: 'Previous scene' })
   await page.getByRole('button', { name: 'Pause animation' }).click()
   await next.click()
+  await expect(page.locator('[data-art=lunar-relief] canvas[data-engine]')).toBeVisible()
+  await expect(page.getByRole('link', { name: /Lunar Relief/i })).toHaveAttribute(
+    'href',
+    '/components?effect=lunar-relief',
+  )
+  await next.click()
   await expect(page.locator('[data-art=particle-tide] canvas[data-engine]')).toBeVisible()
   await page.getByRole('button', { name: 'Play animation' }).click()
   await next.click()

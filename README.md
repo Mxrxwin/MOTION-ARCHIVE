@@ -13,7 +13,7 @@ npm run dev
 
 Open [the index](http://localhost:3000/) or [the workbench](http://localhost:3000/components). No API keys, environment files, account or database are required.
 
-- Use the arrows on the index to switch between Wireframe Morph, Particle Tide and Iris Torus. Move the pointer, scroll to transform each scene, or open its study by title. The pause setting carries across switches.
+- Use the arrows on the index to switch between Wireframe Morph, Lunar Relief, Particle Tide and Iris Torus. Scroll to rotate the Moon and shift its shadow. Iris Torus uses intensity 0.1 on the index. Open a study by title to try its standard settings. The pause setting carries across switches.
 - Search with Cmd/Ctrl+K. Use `/components?effect=wireframe-morph` to share a selection. The URL stores the effect, while controls are temporary.
 - Use arrow keys between inspector tabs. Scroll previews run from 0.00 to 1.00 in one second and hold the last frame for two seconds. Scrub the progress slider to pause at a specific frame. Play resumes the loop and Restart begins at zero. Under Code, save each file under its displayed name. Copy all files adds filename comments as separators. Usage reflects current values.
 - Open Saved or use `/components?saved=1`. Open My references from the sidebar or the mobile filter panel to manage personal records and export or import JSON.
