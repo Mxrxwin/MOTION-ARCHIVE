@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { gsap, useGSAP } from './scroll'
 import { href } from '@/effects/types'
@@ -116,6 +116,12 @@ function Lab({ frame }: { frame?: number }) {
 export default function Story() {
   const root = useRef<HTMLDivElement>(null)
   const [desktop, setDesktop] = useState(false)
+  useEffect(() => {
+    // The desktop pin inserts scroll space after the browser resolves the initial anchor.
+    if (!desktop || location.hash !== '#featured') return
+    const frame = requestAnimationFrame(() => document.getElementById('featured')?.scrollIntoView())
+    return () => cancelAnimationFrame(frame)
+  }, [desktop])
   useGSAP(
     () => {
       const mm = gsap.matchMedia()

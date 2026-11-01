@@ -106,6 +106,8 @@ test('reduced motion and WebGL fallback retain navigation and artwork', async ({
     })
   })
   await p.goto('/')
+  await expect(p.locator('[data-art=lunar-relief] [style*="lunar-relief.jpg"]')).toBeVisible()
+  await p.getByRole('button', { name: 'Previous scene' }).click()
   await expect(p.locator('canvas[width="1200"]').first()).toBeVisible()
   await expect(p.locator('.pin-spacer')).toHaveCount(0)
   await expect(p.getByText('003 / Scroll lab')).toHaveCount(4)
@@ -213,24 +215,37 @@ test('hero cycles through live scenes, carries pause across switches and opens t
   await page.goto('/')
   const next = page.getByRole('button', { name: 'Next scene' })
   const prev = page.getByRole('button', { name: 'Previous scene' })
+  await expect(page.locator('[data-art=lunar-relief] canvas[data-engine]')).toBeInViewport()
   await page.getByRole('button', { name: 'Pause animation' }).click()
   await next.click()
-  await expect(page.locator('[data-art=lunar-relief] canvas[data-engine]')).toBeVisible()
-  await expect(page.getByRole('link', { name: /Lunar Relief/i })).toHaveAttribute(
-    'href',
-    '/components?effect=lunar-relief',
-  )
-  await next.click()
-  await expect(page.locator('[data-art=particle-tide] canvas[data-engine]')).toBeVisible()
+  await expect(page.locator('[data-art=iris-torus] canvas[data-engine]')).toBeVisible()
   await page.getByRole('button', { name: 'Play animation' }).click()
   await next.click()
-  await expect(page.locator('[data-art=iris-torus] canvas[data-engine]')).toBeVisible()
+  await expect(page.locator('[data-art=particle-tide] canvas[data-engine]')).toBeVisible()
   await next.click()
   await expect(page.getByRole('link', { name: /Wireframe morph/i })).toBeVisible()
+  await next.click()
+  await expect(page.locator('[data-art=lunar-relief] canvas[data-engine]')).toBeVisible()
   await prev.click()
-  await page.getByRole('link', { name: /Iris Torus/i }).click()
+  await expect(page.locator('[data-art=wireframe-morph] canvas[data-engine]')).toBeVisible()
+  const featured = page.getByRole('region', { name: 'Featured effects' })
+  await featured.getByRole('heading', { name: 'Featured effects' }).scrollIntoViewIfNeeded()
+  for (const slug of ['lunar-relief', 'iris-torus']) {
+    const card = featured.locator('a[href="/components?effect=' + slug + '"]')
+    await expect(card.locator('canvas[data-engine]')).toBeInViewport()
+  }
+  await featured.getByRole('link', { name: /Iris Torus/i }).click()
   await expect(page.locator('h2', { hasText: 'Iris Torus' })).toBeVisible()
   await expect(page.locator('[data-live] canvas[data-engine]')).toBeVisible()
+})
+
+test('the featured link lands on both scenes after the scroll lab pins', async ({ page }) => {
+  await page.goto('/#featured')
+  await expect(page.locator('.pin-spacer')).toHaveCount(1)
+  const featured = page.getByRole('region', { name: 'Featured effects' })
+  for (const title of ['Lunar Relief', 'Iris Torus']) {
+    await expect(featured.getByRole('heading', { name: title })).toBeInViewport()
+  }
 })
 
 test('ASCII and realism collections filter the catalog', async ({ page }) => {

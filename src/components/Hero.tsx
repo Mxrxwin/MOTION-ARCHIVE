@@ -16,8 +16,11 @@ const Morph = dynamic(() => import('@/effects/modules/wireframe-morph'), {
 })
 const Tide = dynamic(() => import('@/effects/modules/particle-tide'), { ssr: false })
 const Iris = dynamic(() => import('@/effects/modules/iris-torus'), { ssr: false })
-const Moon = dynamic(() => import('@/effects/modules/lunar-relief'), { ssr: false })
-const scenes = ['wireframe-morph', 'lunar-relief', 'particle-tide', 'iris-torus'].map((slug) =>
+const Moon = dynamic(() => import('@/effects/modules/lunar-relief'), {
+  ssr: false,
+  loading: () => <div className={s.moonPoster} aria-hidden />,
+})
+const scenes = ['lunar-relief', 'iris-torus', 'particle-tide', 'wireframe-morph'].map((slug) =>
   registry.find((e) => e.slug === slug)!,
 )
 export default function Hero() {
@@ -46,7 +49,11 @@ export default function Hero() {
             onUpdate: () => {
               if (tag.current)
                 tag.current.textContent =
-                  scroll.current > 0.5 ? (index === 0 ? 'Diagram' : 'Scroll') : 'Live system'
+                  scroll.current > 0.5
+                    ? scene.slug === 'wireframe-morph'
+                      ? 'Diagram'
+                      : 'Scroll'
+                    : 'Live system'
             },
           },
           0,
@@ -57,7 +64,7 @@ export default function Hero() {
         if (tag.current) tag.current.textContent = 'Live system'
       }
     },
-    { scope: ref, dependencies: [reduced, paused, index], revertOnUpdate: true },
+    { scope: ref, dependencies: [reduced, paused, scene.slug], revertOnUpdate: true },
   )
   const coords = useRef<HTMLSpanElement>(null)
   return (

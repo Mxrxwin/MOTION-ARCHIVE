@@ -265,6 +265,11 @@
   height: 100%;
   animation: reveal 0.44s ease-out both;
 }
+.moonPoster {
+  height: 100%;
+  background: url(/posters/lunar-relief.jpg) center / cover no-repeat;
+  clip-path: circle(41%);
+}
 @keyframes reveal {
   from {
     opacity: 0;
