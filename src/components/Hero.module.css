@@ -265,6 +265,10 @@
   height: 100%;
   animation: reveal 0.44s ease-out both;
 }
+.tidePoster {
+  height: 100%;
+  background: url(/posters/particle-tide.jpg) center / cover no-repeat;
+}
 .moonPoster {
   height: 100%;
   background: url(/posters/lunar-relief.jpg) center / cover no-repeat;
@@ -281,7 +285,32 @@
   }
 }
 .transport {
-  gap: 5px;
+  gap: 8px;
+}
+.transport button {
+  height: 42px;
+}
+.transport button:first-child:not(.change) {
+  width: 42px;
+}
+.change {
+  background: var(--signal);
+  color: var(--bg);
+  border: none;
+  gap: 8px;
+  font-weight: 600;
+}
+.change:hover {
+  background: color-mix(in srgb, var(--signal) 78%, white);
+}
+.change svg {
+  transition: transform 0.32s ease;
+}
+.change:hover svg {
+  transform: rotate(90deg);
+}
+.change:active {
+  transform: scale(0.97);
 }
 .art[data-art='particle-tide'] {
   width: 100%;
@@ -321,6 +350,37 @@
     padding-right: 6px;
   }
   .transport {
-    gap: 3px;
+    gap: 6px;
+  }
+  .change {
+    padding-inline: 11px;
+    gap: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .tools a span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-rows: auto minmax(160px, 1fr);
+  }
+  .art[data-art] {
+    align-self: stretch;
+    contain: size;
+    height: auto;
+    aspect-ratio: auto;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero {
+    padding-top: 3svh;
+  }
+  .copy h1 {
+    margin-block: 14px;
+  }
+  .links {
+    margin-top: 16px;
   }
 }

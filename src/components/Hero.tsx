@@ -1,7 +1,7 @@
 'use client'
 import { gsap, useGSAP } from './scroll'
 import Link from 'next/link'
-import { ArrowUpRight, ArrowDown, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowUpRight, ArrowDown, RefreshCw, Pause, Play, Scan, Plus } from 'lucide-react'
 import { href } from '@/effects/types'
 import { registry } from '@/effects/registry'
 import KnotPoster from '@/effects/modules/KnotPoster'
@@ -9,18 +9,20 @@ import s from './Hero.module.css'
 import { useRef, useState } from 'react'
 import { useMotion } from './useMotion'
 import dynamic from 'next/dynamic'
-import { Pause, Play, Scan, Plus } from 'lucide-react'
 const Morph = dynamic(() => import('@/effects/modules/wireframe-morph'), {
   ssr: false,
   loading: () => <KnotPoster />,
 })
-const Tide = dynamic(() => import('@/effects/modules/particle-tide'), { ssr: false })
+const Tide = dynamic(() => import('@/effects/modules/particle-tide'), {
+  ssr: false,
+  loading: () => <div className={s.tidePoster} aria-hidden />,
+})
 const Iris = dynamic(() => import('@/effects/modules/iris-torus'), { ssr: false })
 const Moon = dynamic(() => import('@/effects/modules/lunar-relief'), {
   ssr: false,
   loading: () => <div className={s.moonPoster} aria-hidden />,
 })
-const scenes = ['lunar-relief', 'iris-torus', 'particle-tide', 'wireframe-morph'].map((slug) =>
+const scenes = ['particle-tide', 'lunar-relief', 'iris-torus', 'wireframe-morph'].map((slug) =>
   registry.find((e) => e.slug === slug)!,
 )
 export default function Hero() {
@@ -29,7 +31,7 @@ export default function Hero() {
   const [paused, setPaused] = useState(false)
   const [index, switchScene] = useState(0)
   const scene = scenes[index]
-  const step = (delta: number) => switchScene((i) => (i + delta + scenes.length) % scenes.length)
+  const nextScene = () => switchScene((i) => (i + 1) % scenes.length)
   const scroll = useRef(0)
   const motion = { scroll, paused: paused || reduced || !visible }
   const poster = '/posters/' + scene.slug + '.jpg'
@@ -132,9 +134,6 @@ export default function Hero() {
           <span>{scene.id}</span> {scene.title} <ArrowUpRight size={15} />
         </Link>
         <div className={s.transport + ' row'}>
-          <button className="icon" aria-label="Previous scene" onClick={() => step(-1)}>
-            <ChevronLeft size={17} />
-          </button>
           {!reduced && (
             <button
               className="icon"
@@ -144,8 +143,9 @@ export default function Hero() {
               {paused ? <Play size={16} /> : <Pause size={16} />}
             </button>
           )}
-          <button className="icon" aria-label="Next scene" onClick={() => step(1)}>
-            <ChevronRight size={17} />
+          <button className={'action ' + s.change} onClick={nextScene} title="Change effect">
+            <RefreshCw size={16} aria-hidden />
+            Change
           </button>
         </div>
       </div>

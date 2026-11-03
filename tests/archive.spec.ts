@@ -106,8 +106,11 @@ test('reduced motion and WebGL fallback retain navigation and artwork', async ({
     })
   })
   await p.goto('/')
-  await expect(p.locator('[data-art=lunar-relief] [style*="lunar-relief.jpg"]')).toBeVisible()
-  await p.getByRole('button', { name: 'Previous scene' }).click()
+  const change = p.getByRole('button', { name: 'Change', exact: true })
+  for (const slug of ['particle-tide', 'lunar-relief', 'iris-torus']) {
+    await expect(p.locator(`[data-art="${slug}"] [style*="${slug}.jpg"]`)).toBeVisible()
+    await change.click()
+  }
   await expect(p.locator('canvas[width="1200"]').first()).toBeVisible()
   await expect(p.locator('.pin-spacer')).toHaveCount(0)
   await expect(p.getByText('003 / Scroll lab')).toHaveCount(4)
@@ -213,21 +216,17 @@ test('hero cycles through live scenes, carries pause across switches and opens t
   page,
 }) => {
   await page.goto('/')
-  const next = page.getByRole('button', { name: 'Next scene' })
-  const prev = page.getByRole('button', { name: 'Previous scene' })
-  await expect(page.locator('[data-art=lunar-relief] canvas[data-engine]')).toBeInViewport()
+  const change = page.getByRole('button', { name: 'Change', exact: true })
+  await expect(page.locator('[data-art=particle-tide] canvas[data-engine]')).toBeInViewport()
   await page.getByRole('button', { name: 'Pause animation' }).click()
-  await next.click()
-  await expect(page.locator('[data-art=iris-torus] canvas[data-engine]')).toBeVisible()
-  await page.getByRole('button', { name: 'Play animation' }).click()
-  await next.click()
-  await expect(page.locator('[data-art=particle-tide] canvas[data-engine]')).toBeVisible()
-  await next.click()
-  await expect(page.getByRole('link', { name: /Wireframe morph/i })).toBeVisible()
-  await next.click()
+  await change.click()
   await expect(page.locator('[data-art=lunar-relief] canvas[data-engine]')).toBeVisible()
-  await prev.click()
-  await expect(page.locator('[data-art=wireframe-morph] canvas[data-engine]')).toBeVisible()
+  await page.getByRole('button', { name: 'Play animation' }).click()
+  for (const slug of ['iris-torus', 'wireframe-morph', 'particle-tide']) {
+    await change.press('Enter')
+    await expect(page.locator(`[data-art="${slug}"] canvas[data-engine]`)).toBeVisible()
+    await expect(change).toBeFocused()
+  }
   const featured = page.getByRole('region', { name: 'Featured effects' })
   await featured.getByRole('heading', { name: 'Featured effects' }).scrollIntoViewIfNeeded()
   for (const slug of ['lunar-relief', 'iris-torus']) {
@@ -237,6 +236,17 @@ test('hero cycles through live scenes, carries pause across switches and opens t
   await featured.getByRole('link', { name: /Iris Torus/i }).click()
   await expect(page.locator('h2', { hasText: 'Iris Torus' })).toBeVisible()
   await expect(page.locator('[data-live] canvas[data-engine]')).toBeVisible()
+})
+
+test('Change stays on screen on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 650 })
+  await page.goto('/')
+  const change = page.getByRole('button', { name: 'Change', exact: true })
+  for (const slug of ['particle-tide', 'lunar-relief', 'iris-torus', 'wireframe-morph']) {
+    await expect(page.locator(`[data-art="${slug}"] canvas[data-engine]`)).toBeInViewport()
+    await expect(change).toBeInViewport({ ratio: 1 })
+    await change.click()
+  }
 })
 
 test('the featured link lands on both scenes after the scroll lab pins', async ({ page }) => {
