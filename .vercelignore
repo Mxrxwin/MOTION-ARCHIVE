@@ -1,0 +1,16 @@
+.agents/
+.env*
+.next/
+.vercel/
+node_modules/
+playwright-report/
+test-results/
+public/source/
+tests/
+*.tsbuildinfo
+*.log
+next-env.d.ts
+skills-lock.json
+AGENTS.md
+README.md
+playwright.config.ts
