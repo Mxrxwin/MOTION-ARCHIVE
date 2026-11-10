@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="48" viewBox="0 0 386 48" role="img" aria-label="Live demo at motion-archive-pi.vercel.app">
+  <rect width="386" height="48" rx="5" fill="#c7ff43"/>
+  <path d="M18 16v16l13-8z" fill="#08090a"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#08090a">
+    <text x="42" y="30" font-size="17" font-weight="bold">Live demo</text>
+    <path d="M141 12v24" stroke="#08090a" opacity=".3"/>
+    <text x="156" y="29" font-size="14">motion-archive-pi.vercel.app</text>
+  </g>
+  <path d="M353 31l14-14m-13 0h13v13" stroke="#08090a" stroke-width="2" fill="none"/>
+</svg>

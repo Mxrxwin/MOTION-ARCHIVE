@@ -1,8 +1,10 @@
-# Motion Archive
+# [Motion Archive](https://motion-archive-pi.vercel.app/)
 
-[Live site](https://motion-archive-pi.vercel.app/) · [Browse effects](https://motion-archive-pi.vercel.app/components) · [Saved](https://motion-archive-pi.vercel.app/components?saved=1)
+[![Open the live demo on Vercel](docs/live-demo.svg)](https://motion-archive-pi.vercel.app/)
 
-Explore 38 interactive web effects, from ASCII art and scroll animations to 3D objects and procedural shaders. Adjust a live preview, then copy the TypeScript source and a usage example with your settings.
+A collection of 38 interactive design references for React and TypeScript. Explore scroll-driven animation, WebGL particle backgrounds, 3D objects, ASCII art and GLSL shaders. Tune a live preview, then copy its source and usage example.
+
+[Browse all effects](https://motion-archive-pi.vercel.app/components) · [Particle Tide](https://motion-archive-pi.vercel.app/components?effect=particle-tide) · [ASCII Saturn](https://motion-archive-pi.vercel.app/components?effect=ascii-saturn)
 
 ## Explore the archive
 
@@ -24,6 +26,10 @@ Open [localhost:3000](http://localhost:3000). To test a production build, run `n
 ## Deployment
 
 Vercel builds the site on every push to `main` and publishes the new version at [motion-archive-pi.vercel.app](https://motion-archive-pi.vercel.app/) when the build succeeds.
+
+## Contributing
+
+Contributions are welcome. [Open an issue](https://github.com/Mxrxwin/MOTION-ARCHIVE/issues) to suggest an effect or [send a pull request](https://github.com/Mxrxwin/MOTION-ARCHIVE/pulls) with a fix or new example. For visual changes, include a screenshot or short recording.
 
 ## Credits
 

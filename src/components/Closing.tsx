@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, GitPullRequest } from 'lucide-react'
 import { Mark, Nav, repo } from './Header'
 import { registry } from '@/effects/registry'
 import { defaults, href } from '@/effects/types'
@@ -45,6 +45,15 @@ export default function Closing() {
         <Link className="action primary" href="/components">
           Explore the archive <ArrowUpRight size={20} />
         </Link>
+      </section>
+      <section className={'frame ' + s.contribute}>
+        <div>
+          <h2>Contributions welcome</h2>
+          <p>Suggest an effect, improve a demo or share a fix.</p>
+        </div>
+        <a className="action" href={repo + '#contributing'} target="_blank" rel="noreferrer">
+          <GitPullRequest size={17} /> Contribute on GitHub <ArrowUpRight size={16} />
+        </a>
       </section>
       <footer className={'frame ' + s.footer}>
         <Mark />
