@@ -1,5 +1,7 @@
 import type { Effect } from '@/effects/types'
 import s from './Archive.module.css'
+import Link from 'next/link'
+import { reference } from '@/site'
 export function Guide({ effect: e }: { effect: Effect }) {
   const gpu = e.engine === 'WebGL',
     gsap = e.technologies.includes('GSAP')
@@ -7,6 +9,7 @@ export function Guide({ effect: e }: { effect: Effect }) {
     <div className={s.guide}>
       <h3>How it works</h3>
       <p>{e.description}</p>
+      <Link href={reference(e.slug)}>View the {e.title} reference ↗</Link>
       <ol>
         {e.steps.map((step) => (
           <li key={step}>{step}</li>

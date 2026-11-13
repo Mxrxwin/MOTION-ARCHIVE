@@ -4,7 +4,7 @@
 
 A collection of 38 interactive design references for React and TypeScript. Explore scroll-driven animation, WebGL particle backgrounds, 3D objects, ASCII art and GLSL shaders. Tune a live preview, then copy its source and usage example.
 
-[Browse all effects](https://motion-archive-pi.vercel.app/components) · [Particle Tide](https://motion-archive-pi.vercel.app/components?effect=particle-tide) · [ASCII Saturn](https://motion-archive-pi.vercel.app/components?effect=ascii-saturn)
+[Browse all effects](https://motion-archive-pi.vercel.app/components) · [Effect guides](https://motion-archive-pi.vercel.app/effects) · [Particle Tide](https://motion-archive-pi.vercel.app/components?effect=particle-tide) · [ASCII Saturn](https://motion-archive-pi.vercel.app/components?effect=ascii-saturn)
 
 ## Explore the archive
 

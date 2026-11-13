@@ -3,11 +3,8 @@ import './globals.css'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import type { ReactNode } from 'react'
-export const metadata = {
-  title: 'Motion Archive',
-  description:
-    'A living archive of interactive graphics, web animation and creative frontend techniques.',
-}
+import { origin } from '@/site'
+export const metadata = { metadataBase: new URL(origin) }
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={GeistSans.variable + ' ' + GeistMono.variable}>

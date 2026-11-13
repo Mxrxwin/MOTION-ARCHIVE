@@ -2,7 +2,8 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { ArrowUpRight, GitPullRequest } from 'lucide-react'
-import { Mark, Nav, repo } from './Header'
+import { Mark, Nav } from './Header'
+import { repo } from '@/site'
 import { registry } from '@/effects/registry'
 import { defaults, href } from '@/effects/types'
 import { CodeWindow } from './CodeWindow'
@@ -42,6 +43,10 @@ export default function Closing() {
       <section className={'frame ' + s.close}>
         <div className="mono">006 / Archive</div>
         <h2>See it. Understand it. Build it.</h2>
+        <p>
+          Explore {registry.length} interactive design references, from scroll-driven typography to
+          Three.js particle backgrounds. Each includes a live React demo and TypeScript source.
+        </p>
         <Link className="action primary" href="/components">
           Explore the archive <ArrowUpRight size={20} />
         </Link>
@@ -58,6 +63,7 @@ export default function Closing() {
       <footer className={'frame ' + s.footer}>
         <Mark />
         <Nav />
+        <Link href="/effects">Effect guides</Link>
         <a href={repo} target="_blank" rel="noreferrer">
           Source on GitHub ↗
         </a>

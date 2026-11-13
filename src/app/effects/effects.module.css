@@ -1,0 +1,145 @@
+.page {
+  max-width: 1650px;
+  margin: auto;
+  padding-block: clamp(36px, 6vw, 96px);
+}
+.page h1 {
+  font-size: clamp(44px, 6vw, 96px);
+  margin: 20px 0;
+  text-wrap: balance;
+}
+.intro {
+  font-size: clamp(17px, 1.4vw, 23px);
+  max-width: 55ch;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+}
+.jump,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px 26px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.jump a,
+.back {
+  color: var(--signal);
+  width: fit-content;
+}
+.jump a:hover,
+.back:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.group,
+.study {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 5vw;
+  padding-block: clamp(32px, 4vw, 64px);
+}
+.group {
+  border-top: 1px solid var(--edge);
+}
+.jump {
+  margin-bottom: 44px;
+}
+.group h2 {
+  font-size: clamp(27px, 2.7vw, 46px);
+  text-wrap: balance;
+}
+.item {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 2vw, 36px);
+  padding: 22px 0;
+}
+.item:first-child {
+  padding-top: 0;
+}
+.item + .item,
+.group dl div + div {
+  border-top: 1px solid var(--edge);
+}
+.item:hover,
+.actions a + a:hover,
+.item:hover span {
+  color: var(--signal);
+}
+.item h3 {
+  font-size: clamp(22px, 1.9vw, 32px);
+  letter-spacing: -0.035em;
+}
+.item p,
+.group dd {
+  margin: 8px 0 0;
+  color: var(--dim);
+}
+.item svg {
+  align-self: center;
+}
+.study {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+}
+.study h1 {
+  font-size: clamp(42px, 5vw, 82px);
+}
+.preview {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(290px, 32vw, 530px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+}
+.preview > button {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: var(--bg);
+  z-index: 1;
+}
+.group ol,
+.group dl {
+  margin: 0;
+  padding: 0;
+}
+.group ol {
+  padding-left: 1.6em;
+  margin-bottom: 24px;
+}
+.group li {
+  padding-left: 6px;
+  margin-bottom: 10px;
+}
+.group li::marker,
+.group code {
+  color: var(--signal);
+  font-family: var(--mono);
+}
+.group dl div + div {
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.group dt span {
+  margin-left: 12px;
+}
+@media (max-width: 850px) {
+  .group,
+  .study {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .actions a {
+    font-size: 14px;
+  }
+  .preview {
+    height: clamp(240px, 64vw, 400px);
+  }
+}

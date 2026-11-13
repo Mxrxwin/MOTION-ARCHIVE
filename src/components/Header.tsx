@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense } from 'react'
 import { Bookmark } from 'lucide-react'
 import s from './Header.module.css'
-export const repo = 'https://github.com/Mxrxwin/MOTION-ARCHIVE'
+import { repo } from '@/site'
 export function Mark() {
   return (
     <Link className={s.brand} href="/" aria-label="Motion Archive home">
